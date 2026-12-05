@@ -1,0 +1,1508 @@
+{
+  "data": {
+    "unique_pairs": 32939,
+    "no_schwa_words": 5949,
+    "aligned_words": 26699,
+    "repair_cost_0": 25530,
+    "schwa_slots": 46323,
+    "label_DELETE": 22419,
+    "label_KEEP": 21113,
+    "label_WEAK": 2791,
+    "repair_cost_1": 1151,
+    "repair_cost_2": 18,
+    "alignment_failures": 291,
+    "families": 14522
+  },
+  "config": {
+    "source": "data/source_extra_large.csv",
+    "seed": "2026",
+    "seeds": "3",
+    "epochs": "20",
+    "quick": "False",
+    "report": "reports/results.json",
+    "model": "models/bilstm_ensemble.pt"
+  },
+  "split_family": {
+    "sizes": {
+      "train": 21360,
+      "dev": 2670,
+      "test": 2669
+    },
+    "family_overlap_train_test": 0,
+    "spelling_overlap_train_test": 0,
+    "systems": {
+      "majority_keep": {
+        "words": 2669,
+        "schwa_slots": 4568,
+        "word_exact_match": 0.24503559385537654,
+        "slot_accuracy": 0.5164185639229422,
+        "delete_precision": 0.0,
+        "delete_recall": 0.0,
+        "delete_f1": 0.0,
+        "word_exact_ci95": [
+          0.22929936305732485,
+          0.261521168977145
+        ]
+      },
+      "ohala_v1_slot_rule": {
+        "words": 2669,
+        "schwa_slots": 4568,
+        "word_exact_match": 0.8313975271637317,
+        "slot_accuracy": 0.8798161120840631,
+        "delete_precision": 0.8429752066115702,
+        "delete_recall": 0.9234947940244455,
+        "delete_f1": 0.881399870382372,
+        "word_exact_ci95": [
+          0.8167853128512551,
+          0.8456444361183963
+        ]
+      },
+      "ohala_v2_rule": {
+        "words": 2669,
+        "schwa_slots": 4568,
+        "word_exact_match": 0.8579992506556763,
+        "slot_accuracy": 0.8977670753064798,
+        "delete_precision": 0.8540650406504066,
+        "delete_recall": 0.9511090991398823,
+        "delete_f1": 0.8999785821375027,
+        "word_exact_ci95": [
+          0.8445110528287748,
+          0.8711127763207194
+        ]
+      },
+      "logistic_v1_model": {
+        "words": 2669,
+        "schwa_slots": 4568,
+        "word_exact_match": 0.9194454852004496,
+        "slot_accuracy": 0.9500875656742557,
+        "delete_precision": 0.9483929379809869,
+        "delete_recall": 0.9483929379809869,
+        "delete_f1": 0.9483929379809869,
+        "word_exact_ci95": [
+          0.9093293368302735,
+          0.9295616335706257
+        ]
+      },
+      "bilstm": {
+        "words": 2669,
+        "schwa_slots": 4568,
+        "word_exact_match": 0.9580367178718622,
+        "slot_accuracy": 0.9726357267950964,
+        "delete_precision": 0.9689468946894689,
+        "delete_recall": 0.974649162516976,
+        "delete_f1": 0.9717896637327917,
+        "word_exact_ci95": [
+          0.9505432746346947,
+          0.9659048332708879
+        ]
+      },
+      "bilstm_rule_feature": {
+        "words": 2669,
+        "schwa_slots": 4568,
+        "word_exact_match": 0.9550393405769951,
+        "slot_accuracy": 0.9713222416812609,
+        "delete_precision": 0.9650850492390332,
+        "delete_recall": 0.9760072430964237,
+        "delete_f1": 0.970515417510691,
+        "word_exact_ci95": [
+          0.9475365305357811,
+          0.9629168227800674
+        ]
+      },
+      "bilstm_ensemble": {
+        "words": 2669,
+        "schwa_slots": 4568,
+        "word_exact_match": 0.9550393405769951,
+        "slot_accuracy": 0.9713222416812609,
+        "delete_precision": 0.9650850492390332,
+        "delete_recall": 0.9760072430964237,
+        "delete_f1": 0.970515417510691,
+        "word_exact_ci95": [
+          0.9475365305357811,
+          0.9629168227800674
+        ]
+      }
+    },
+    "bilstm_runs": {
+      "bilstm": {
+        "single_seed_word_exact": [
+          0.9531659797677032,
+          0.9572873735481454,
+          0.9512926189584114
+        ],
+        "single_seed_mean": 0.9539153240914201,
+        "single_seed_std": 0.002504051162203504,
+        "three_class": {
+          "slot_accuracy_3class": 0.9654115586690017,
+          "per_class_f1": {
+            "KEEP": 0.9727142173288655,
+            "WEAK": 0.8521400778210116,
+            "DELETE": 0.9716471647164716
+          },
+          "macro_f1_3class": 0.9321671532887829
+        },
+        "epochs_trained": [
+          11,
+          19,
+          8
+        ],
+        "history_seed0": [
+          {
+            "epoch": 1,
+            "train_loss": 0.31071061310274695,
+            "dev_word_exact": 0.9307116104868914
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.15087370084414628,
+            "dev_word_exact": 0.9456928838951311
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.1265356864077513,
+            "dev_word_exact": 0.9501872659176029
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.11359466079721495,
+            "dev_word_exact": 0.9468164794007491
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.10538233114193155,
+            "dev_word_exact": 0.9539325842696629
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.09811637009784,
+            "dev_word_exact": 0.9588014981273408
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.09061343972236588,
+            "dev_word_exact": 0.9591760299625468
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.08451445292037338,
+            "dev_word_exact": 0.9558052434456928
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.0812029600210354,
+            "dev_word_exact": 0.9539325842696629
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.06729750697777054,
+            "dev_word_exact": 0.9580524344569289
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.0621880116826481,
+            "dev_word_exact": 0.9561797752808989
+          }
+        ]
+      },
+      "bilstm_rule_feature": {
+        "single_seed_word_exact": [
+          0.9535406519295616,
+          0.9527913076058449,
+          0.9475458973398276
+        ],
+        "single_seed_mean": 0.9512926189584113,
+        "single_seed_std": 0.0026669359940130603,
+        "three_class": {
+          "slot_accuracy_3class": 0.9643169877408057,
+          "per_class_f1": {
+            "KEEP": 0.9726618705035971,
+            "WEAK": 0.8454011741682975,
+            "DELETE": 0.9701459034792369
+          },
+          "macro_f1_3class": 0.9294029827170438
+        },
+        "epochs_trained": [
+          17,
+          14,
+          13
+        ],
+        "history_seed0": [
+          {
+            "epoch": 1,
+            "train_loss": 0.27487240054694834,
+            "dev_word_exact": 0.9269662921348315
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.1538635423395805,
+            "dev_word_exact": 0.9404494382022472
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.1277349942174188,
+            "dev_word_exact": 0.9486891385767791
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.11237954201168397,
+            "dev_word_exact": 0.947565543071161
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.10491586209436556,
+            "dev_word_exact": 0.9569288389513109
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.0939151243917354,
+            "dev_word_exact": 0.9531835205992509
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.08919752438268262,
+            "dev_word_exact": 0.9584269662921349
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.08319047249123053,
+            "dev_word_exact": 0.9535580524344569
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.07746795559591965,
+            "dev_word_exact": 0.9573033707865168
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.06631470498179984,
+            "dev_word_exact": 0.9561797752808989
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.05935042625861967,
+            "dev_word_exact": 0.9588014981273408
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.055069589081170135,
+            "dev_word_exact": 0.9584269662921349
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.052636393553976105,
+            "dev_word_exact": 0.9606741573033708
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.0518230514180523,
+            "dev_word_exact": 0.9588014981273408
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.0464683836271978,
+            "dev_word_exact": 0.9584269662921349
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.04211243262816315,
+            "dev_word_exact": 0.9599250936329587
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.03863495392487858,
+            "dev_word_exact": 0.9602996254681648
+          }
+        ]
+      }
+    },
+    "dev_word_exact_by_variant": {
+      "bilstm": 0.9610486891385768,
+      "bilstm_rule_feature": 0.9617977528089887
+    },
+    "selected_variant": "bilstm_rule_feature",
+    "significance": {
+      "bilstm_vs_logistic": {
+        "mean_diff": 0.035593855376545525,
+        "ci95": [
+          0.026601723491944562,
+          0.04458598726114649
+        ],
+        "p_value_one_sided": 0.0
+      },
+      "bilstm_vs_v2_rule": {
+        "mean_diff": 0.09704008992131885,
+        "ci95": [
+          0.08430123641813414,
+          0.10977894342450356
+        ],
+        "p_value_one_sided": 0.0
+      },
+      "v2_rule_vs_v1_rule": {
+        "mean_diff": 0.02660172349194455,
+        "ci95": [
+          0.016860247283626895,
+          0.03596852753840385
+        ],
+        "p_value_one_sided": 0.0
+      }
+    },
+    "error_analysis": {
+      "accuracy_by_position": {
+        "model/first-syllable": {
+          "accuracy": 1.0,
+          "n": 1098
+        },
+        "model/medial": {
+          "accuracy": 0.9363636363636364,
+          "n": 1980
+        },
+        "model/word-final": {
+          "accuracy": 0.9966442953020134,
+          "n": 1490
+        },
+        "rule/first-syllable": {
+          "accuracy": 1.0,
+          "n": 1098
+        },
+        "rule/medial": {
+          "accuracy": 0.8186868686868687,
+          "n": 1980
+        },
+        "rule/word-final": {
+          "accuracy": 0.9275167785234899,
+          "n": 1490
+        }
+      },
+      "rule_wrong_words": 379,
+      "rule_errors_fixed_by_model": 287,
+      "model_errors_where_rule_right": 28,
+      "top_rule_error_patterns": [
+        {
+          "pattern": "false deletion after य, before #",
+          "count": 81,
+          "fixed_by_model": 79
+        },
+        {
+          "pattern": "false deletion after म, before n",
+          "count": 14,
+          "fixed_by_model": 5
+        },
+        {
+          "pattern": "false deletion after व, before #",
+          "count": 13,
+          "fixed_by_model": 13
+        },
+        {
+          "pattern": "false deletion after य, before t",
+          "count": 9,
+          "fixed_by_model": 7
+        },
+        {
+          "pattern": "false deletion after र, before t",
+          "count": 9,
+          "fixed_by_model": 8
+        },
+        {
+          "pattern": "false deletion after र, before #",
+          "count": 7,
+          "fixed_by_model": 6
+        },
+        {
+          "pattern": "false deletion after क, before r",
+          "count": 7,
+          "fixed_by_model": 7
+        },
+        {
+          "pattern": "missed deletion after ट, before p",
+          "count": 6,
+          "fixed_by_model": 6
+        },
+        {
+          "pattern": "false deletion after प, before tt",
+          "count": 6,
+          "fixed_by_model": 6
+        },
+        {
+          "pattern": "false deletion after क, before t",
+          "count": 6,
+          "fixed_by_model": 6
+        },
+        {
+          "pattern": "false deletion after व, before n",
+          "count": 6,
+          "fixed_by_model": 6
+        },
+        {
+          "pattern": "false deletion after र, before n",
+          "count": 6,
+          "fixed_by_model": 3
+        }
+      ],
+      "examples_rule_wrong_model_right": [
+        {
+          "word": "अवसादी",
+          "source_pron": "a v @ - s aa d ii",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "आलोकनीय",
+          "source_pron": "aa - l o k @ n ii y @",
+          "gold": [
+            "KEEP",
+            "KEEP"
+          ],
+          "rule": [
+            "DEL",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "अवमानता",
+          "source_pron": "a v @ - m aa n @ t aa",
+          "gold": [
+            "KEEP",
+            "KEEP"
+          ],
+          "rule": [
+            "DEL",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "अवमूल्यन",
+          "source_pron": "a v @ - m uu l y a n",
+          "gold": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "DEL",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ]
+        },
+        {
+          "word": "नीरंध्र",
+          "source_pron": "n ii - r a n dh r @",
+          "gold": [
+            "KEEP",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "नीरवता",
+          "source_pron": "n ii - r a v @ t aa",
+          "gold": [
+            "KEEP",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "नीरसता",
+          "source_pron": "n ii - r a s @ t aa",
+          "gold": [
+            "KEEP",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "नीरोगता",
+          "source_pron": "n ii - r o g @ t aa",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "आवरण",
+          "source_pron": "aa - v @ r a n",
+          "gold": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "DEL",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ]
+        },
+        {
+          "word": "अचकचाना",
+          "source_pron": "a c k a c aa n aa",
+          "gold": [
+            "DEL",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "DEL",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "अचकचाहट",
+          "source_pron": "a c k a c aa h a tt",
+          "gold": [
+            "DEL",
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "DEL",
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ]
+        },
+        {
+          "word": "मुलतवी",
+          "source_pron": "m u l t a v ii",
+          "gold": [
+            "DEL",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "DEL",
+            "KEEP"
+          ]
+        }
+      ],
+      "examples_model_wrong_rule_right": [
+        {
+          "word": "सतवंती",
+          "source_pron": "s a t v a n t ii",
+          "gold": [
+            "KEEP",
+            "DEL",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL",
+            "KEEP"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "ताज़गी",
+          "source_pron": "t aa z g ii",
+          "gold": [
+            "DEL"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "महकमा",
+          "source_pron": "m a h a k m aa",
+          "gold": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "DEL",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "अचकन",
+          "source_pron": "a c k a n",
+          "gold": [
+            "DEL",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "DEL",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ]
+        },
+        {
+          "word": "मुलाज़मी",
+          "source_pron": "m u l aa z m ii",
+          "gold": [
+            "DEL"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "नक़ब",
+          "source_pron": "n a q a b",
+          "gold": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "DEL",
+            "DEL"
+          ]
+        },
+        {
+          "word": "यारनी",
+          "source_pron": "y aa r n ii",
+          "gold": [
+            "DEL"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "सूत्र",
+          "source_pron": "s uu t r",
+          "gold": [
+            "DEL"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        }
+      ]
+    }
+  },
+  "split_spelling": {
+    "sizes": {
+      "train": 21360,
+      "dev": 2670,
+      "test": 2669
+    },
+    "family_overlap_train_test": 1153,
+    "spelling_overlap_train_test": 0,
+    "systems": {
+      "majority_keep": {
+        "words": 2669,
+        "schwa_slots": 4574,
+        "word_exact_match": 0.2427875608842263,
+        "slot_accuracy": 0.5142107564494972,
+        "delete_precision": 0.0,
+        "delete_recall": 0.0,
+        "delete_f1": 0.0,
+        "word_exact_ci95": [
+          0.22704196328212814,
+          0.2592731360059948
+        ]
+      },
+      "ohala_v1_slot_rule": {
+        "words": 2669,
+        "schwa_slots": 4574,
+        "word_exact_match": 0.8205320344698389,
+        "slot_accuracy": 0.8742894621775251,
+        "delete_precision": 0.8338062423996757,
+        "delete_recall": 0.9257425742574258,
+        "delete_f1": 0.8773725741096182,
+        "word_exact_ci95": [
+          0.8070438366429374,
+          0.8355189209441738
+        ]
+      },
+      "ohala_v2_rule": {
+        "words": 2669,
+        "schwa_slots": 4574,
+        "word_exact_match": 0.8388909704008992,
+        "slot_accuracy": 0.8860953213817228,
+        "delete_precision": 0.8381709741550696,
+        "delete_recall": 0.9486948694869487,
+        "delete_f1": 0.8900147772852016,
+        "word_exact_ci95": [
+          0.8254027725739977,
+          0.8527538403896591
+        ]
+      },
+      "logistic_v1_model": {
+        "words": 2669,
+        "schwa_slots": 4574,
+        "word_exact_match": 0.9205695016860247,
+        "slot_accuracy": 0.9512461740271098,
+        "delete_precision": 0.9472035794183445,
+        "delete_recall": 0.9527452745274527,
+        "delete_f1": 0.9499663450751626,
+        "word_exact_ci95": [
+          0.9097040089921319,
+          0.9306856500562009
+        ]
+      },
+      "bilstm": {
+        "words": 2669,
+        "schwa_slots": 4574,
+        "word_exact_match": 0.9561633570625703,
+        "slot_accuracy": 0.9726716222125055,
+        "delete_precision": 0.9666221628838452,
+        "delete_recall": 0.9774977497749775,
+        "delete_f1": 0.9720295368091295,
+        "word_exact_ci95": [
+          0.9475458973398276,
+          0.9640314724615962
+        ]
+      },
+      "bilstm_rule_feature": {
+        "words": 2669,
+        "schwa_slots": 4574,
+        "word_exact_match": 0.9587860621955788,
+        "slot_accuracy": 0.9739833843463052,
+        "delete_precision": 0.9671257219013771,
+        "delete_recall": 0.9797479747974798,
+        "delete_f1": 0.9733959311424101,
+        "word_exact_ci95": [
+          0.9509179467965531,
+          0.9662795054327463
+        ]
+      },
+      "bilstm_ensemble": {
+        "words": 2669,
+        "schwa_slots": 4574,
+        "word_exact_match": 0.9561633570625703,
+        "slot_accuracy": 0.9726716222125055,
+        "delete_precision": 0.9666221628838452,
+        "delete_recall": 0.9774977497749775,
+        "delete_f1": 0.9720295368091295,
+        "word_exact_ci95": [
+          0.9475458973398276,
+          0.9640314724615962
+        ]
+      }
+    },
+    "bilstm_runs": {
+      "bilstm": {
+        "single_seed_word_exact": [
+          0.9520419632821281,
+          0.9535406519295616,
+          0.9542899962532784
+        ],
+        "single_seed_mean": 0.9532908704883227,
+        "single_seed_std": 0.0009345965746906472,
+        "three_class": {
+          "slot_accuracy_3class": 0.9639265413205073,
+          "per_class_f1": {
+            "KEEP": 0.9739173228346456,
+            "WEAK": 0.8379705400981997,
+            "DELETE": 0.9720545495193383
+          },
+          "macro_f1_3class": 0.9279808041507279
+        },
+        "epochs_trained": [
+          20,
+          15,
+          12
+        ],
+        "history_seed0": [
+          {
+            "epoch": 1,
+            "train_loss": 0.32154095094528296,
+            "dev_word_exact": 0.9258426966292135
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.15019297047133395,
+            "dev_word_exact": 0.9445692883895132
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.12618110705275803,
+            "dev_word_exact": 0.951310861423221
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.11066130801622649,
+            "dev_word_exact": 0.950561797752809
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.10164865041305005,
+            "dev_word_exact": 0.9535580524344569
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.0955906963585123,
+            "dev_word_exact": 0.9561797752808989
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.08835804191017858,
+            "dev_word_exact": 0.9588014981273408
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.08228394016832627,
+            "dev_word_exact": 0.9561797752808989
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.07768743404139859,
+            "dev_word_exact": 0.9606741573033708
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.07053298588310965,
+            "dev_word_exact": 0.9588014981273408
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.06894177346752432,
+            "dev_word_exact": 0.9573033707865168
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.05924779342725862,
+            "dev_word_exact": 0.9606741573033708
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.052620744164670614,
+            "dev_word_exact": 0.9610486891385768
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.04959064742520976,
+            "dev_word_exact": 0.9621722846441948
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.045309195620346604,
+            "dev_word_exact": 0.9625468164794008
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.042187528001753793,
+            "dev_word_exact": 0.9595505617977528
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.04119436564626281,
+            "dev_word_exact": 0.9610486891385768
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.03637283669298788,
+            "dev_word_exact": 0.9602996254681648
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.034295919073616996,
+            "dev_word_exact": 0.9636704119850187
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.032576806190928016,
+            "dev_word_exact": 0.9617977528089887
+          }
+        ]
+      },
+      "bilstm_rule_feature": {
+        "single_seed_word_exact": [
+          0.9490445859872612,
+          0.9509179467965531,
+          0.9587860621955788
+        ],
+        "single_seed_mean": 0.9529161983264643,
+        "single_seed_std": 0.004220493380471008,
+        "three_class": {
+          "slot_accuracy_3class": 0.964801049409707,
+          "per_class_f1": {
+            "KEEP": 0.9746242916974625,
+            "WEAK": 0.8330578512396696,
+            "DELETE": 0.9736842105263158
+          },
+          "macro_f1_3class": 0.9271221178211494
+        },
+        "epochs_trained": [
+          9,
+          16,
+          15
+        ],
+        "history_seed0": [
+          {
+            "epoch": 1,
+            "train_loss": 0.28267572849464717,
+            "dev_word_exact": 0.9310861423220974
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.1508547195378401,
+            "dev_word_exact": 0.9453183520599251
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.12496217233714407,
+            "dev_word_exact": 0.949812734082397
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.10980592427000091,
+            "dev_word_exact": 0.9483146067415731
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.0992241219664829,
+            "dev_word_exact": 0.9580524344569289
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.09077058135654532,
+            "dev_word_exact": 0.952808988764045
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.0852615339144741,
+            "dev_word_exact": 0.9565543071161049
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.07265056286308312,
+            "dev_word_exact": 0.9573033707865168
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.06606571490334034,
+            "dev_word_exact": 0.9576779026217228
+          }
+        ]
+      }
+    },
+    "dev_word_exact_by_variant": {
+      "bilstm": 0.9647940074906367,
+      "bilstm_rule_feature": 0.9629213483146067
+    },
+    "selected_variant": "bilstm",
+    "significance": {
+      "bilstm_vs_logistic": {
+        "mean_diff": 0.035593855376545525,
+        "ci95": [
+          0.026227051330086182,
+          0.04533533158486325
+        ],
+        "p_value_one_sided": 0.0
+      },
+      "bilstm_vs_v2_rule": {
+        "mean_diff": 0.11727238666167104,
+        "ci95": [
+          0.10378418883476959,
+          0.12964593480704378
+        ],
+        "p_value_one_sided": 0.0
+      },
+      "v2_rule_vs_v1_rule": {
+        "mean_diff": 0.018358935931060322,
+        "ci95": [
+          0.008242787560884146,
+          0.027725739977519703
+        ],
+        "p_value_one_sided": 0.0
+      }
+    },
+    "error_analysis": {
+      "accuracy_by_position": {
+        "model/first-syllable": {
+          "accuracy": 0.9990089197224975,
+          "n": 1009
+        },
+        "model/medial": {
+          "accuracy": 0.941089108910891,
+          "n": 2020
+        },
+        "model/word-final": {
+          "accuracy": 0.9967637540453075,
+          "n": 1545
+        },
+        "rule/first-syllable": {
+          "accuracy": 0.998017839444995,
+          "n": 1009
+        },
+        "rule/medial": {
+          "accuracy": 0.7985148514851486,
+          "n": 2020
+        },
+        "rule/word-final": {
+          "accuracy": 0.9275080906148867,
+          "n": 1545
+        }
+      },
+      "rule_wrong_words": 430,
+      "rule_errors_fixed_by_model": 339,
+      "model_errors_where_rule_right": 26,
+      "top_rule_error_patterns": [
+        {
+          "pattern": "false deletion after य, before #",
+          "count": 82,
+          "fixed_by_model": 80
+        },
+        {
+          "pattern": "false deletion after व, before #",
+          "count": 14,
+          "fixed_by_model": 14
+        },
+        {
+          "pattern": "false deletion after क, before r",
+          "count": 12,
+          "fixed_by_model": 10
+        },
+        {
+          "pattern": "false deletion after क, before t",
+          "count": 10,
+          "fixed_by_model": 10
+        },
+        {
+          "pattern": "false deletion after र, before t",
+          "count": 9,
+          "fixed_by_model": 6
+        },
+        {
+          "pattern": "false deletion after य, before t",
+          "count": 8,
+          "fixed_by_model": 8
+        },
+        {
+          "pattern": "false deletion after र, before #",
+          "count": 8,
+          "fixed_by_model": 5
+        },
+        {
+          "pattern": "false deletion after ल, before t",
+          "count": 7,
+          "fixed_by_model": 7
+        },
+        {
+          "pattern": "false deletion after म, before n",
+          "count": 6,
+          "fixed_by_model": 4
+        },
+        {
+          "pattern": "false deletion after व, before l",
+          "count": 6,
+          "fixed_by_model": 4
+        },
+        {
+          "pattern": "false deletion after न, before t",
+          "count": 6,
+          "fixed_by_model": 6
+        },
+        {
+          "pattern": "false deletion after प, before r",
+          "count": 5,
+          "fixed_by_model": 5
+        }
+      ],
+      "examples_rule_wrong_model_right": [
+        {
+          "word": "जंदरा",
+          "source_pron": "j a n d r aa",
+          "gold": [
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "KEEP"
+          ],
+          "model": [
+            "KEEP",
+            "DEL"
+          ]
+        },
+        {
+          "word": "प्रियता",
+          "source_pron": "p r i y @ t aa",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "रंगरूट",
+          "source_pron": "r a ng g r uu tt",
+          "gold": [
+            "KEEP",
+            "DEL",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "DEL",
+            "DEL"
+          ]
+        },
+        {
+          "word": "अधिराज्य",
+          "source_pron": "a dh i - r aa j y @",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "नियराई",
+          "source_pron": "n i y a r aa ii",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "पड़पड़ाना",
+          "source_pron": "p a rr p a rr aa n aa",
+          "gold": [
+            "KEEP",
+            "DEL",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "DEL",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "अंत्य",
+          "source_pron": "a n t y @",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "याज्ञ",
+          "source_pron": "y aa g y @",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "पचनीय",
+          "source_pron": "p a c @ n ii y @",
+          "gold": [
+            "KEEP",
+            "KEEP",
+            "KEEP"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "अवलंबी",
+          "source_pron": "a v @ - l a m b ii",
+          "gold": [
+            "KEEP",
+            "KEEP"
+          ],
+          "rule": [
+            "DEL",
+            "KEEP"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP"
+          ]
+        },
+        {
+          "word": "निरपेक्षी",
+          "source_pron": "n i r - @ p e k sh ii",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "हीनता",
+          "source_pron": "h ii n @ t aa",
+          "gold": [
+            "KEEP"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        }
+      ],
+      "examples_model_wrong_rule_right": [
+        {
+          "word": "ख़लल",
+          "source_pron": "x a l a l",
+          "gold": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "DEL",
+            "DEL"
+          ]
+        },
+        {
+          "word": "आरसी",
+          "source_pron": "aa r s ii",
+          "gold": [
+            "DEL"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "सफ़र",
+          "source_pron": "s a f a r",
+          "gold": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "DEL",
+            "DEL"
+          ]
+        },
+        {
+          "word": "चिरायता",
+          "source_pron": "c i r aa y t aa",
+          "gold": [
+            "DEL"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        },
+        {
+          "word": "अंधकार",
+          "source_pron": "a n dh @ k aa r",
+          "gold": [
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "DEL",
+            "DEL"
+          ]
+        },
+        {
+          "word": "असलियत",
+          "source_pron": "a s l i y a t",
+          "gold": [
+            "DEL",
+            "KEEP",
+            "DEL"
+          ],
+          "rule": [
+            "DEL",
+            "KEEP",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "KEEP",
+            "DEL"
+          ]
+        },
+        {
+          "word": "अरविंद",
+          "source_pron": "a r v i n d",
+          "gold": [
+            "DEL",
+            "DEL"
+          ],
+          "rule": [
+            "DEL",
+            "DEL"
+          ],
+          "model": [
+            "KEEP",
+            "DEL"
+          ]
+        },
+        {
+          "word": "उपजाऊ",
+          "source_pron": "u p j aa uu",
+          "gold": [
+            "DEL"
+          ],
+          "rule": [
+            "DEL"
+          ],
+          "model": [
+            "KEEP"
+          ]
+        }
+      ]
+    }
+  }
+}

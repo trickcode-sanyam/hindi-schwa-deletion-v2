@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hindi-schwa-deletion"
+version = "2.0.0"
+description = "Hindi schwa deletion: DP alignment, token-level Ohala rule, and a PyTorch BiLSTM tagger"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+dependencies = ["torch>=2.2", "numpy>=1.26"]
+
+[project.scripts]
+schwa-train = "schwa_deletion.train:main"
+schwa-predict = "schwa_deletion.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

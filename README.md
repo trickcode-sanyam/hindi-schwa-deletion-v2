@@ -1,0 +1,168 @@
+# Hindi Schwa Deletion 2.0: where Ohala's rule fails, and a neural model that fixes it
+
+Hindi spelling writes an inherent vowel /ə/ after every consonant, but speakers
+delete many of them: कमरा is *kamrā*, not *kamarā*. Text-to-speech and
+transliteration systems must decide, for every written schwa, whether it is
+**kept**, **reduced** (weak), or **deleted**. This project measures how often
+the classic linguistic rule (Ohala 1983) gets this wrong, and trains a PyTorch
+BiLSTM sequence tagger that does much better.
+
+v2 is a rewrite of [hindi-schwa-deletion-v1](https://github.com/trickcode-sanyam/hindi-schwa-deletion-v1),
+a logistic-regression tagger in plain Python. Every
+number below comes from `reports/results.json`, produced by one command.
+
+## Results (held-out test set, 2,669 words, family-disjoint split)
+
+| System | Words fully correct | Slot accuracy | DELETE P | DELETE R | DELETE F1 |
+|---|---:|---:|---:|---:|---:|
+| Majority class (always KEEP) | 24.5% | 51.6% | n/a | 0 | 0 |
+| Ohala rule, v1 implementation | 83.1% | 88.0% | 84.3% | 92.4% | 88.1% |
+| Ohala rule, **v2 implementation** | 85.8% | 89.8% | 85.4% | 95.1% | 90.0% |
+| Logistic regression (v1's model) | 91.9% | 95.0% | 94.8% | 94.8% | 94.8% |
+| **BiLSTM ensemble (v2)** | **95.5%** | **97.1%** | **96.5%** | **97.6%** | **97.1%** |
+
+* 95% bootstrap CI for BiLSTM exact match: **94.8 – 96.3%** (logistic: 90.9 – 93.0%).
+* Paired bootstrap, BiLSTM − logistic: **+3.6 points** [2.7, 4.5], p < 0.001.
+  That is a **44% relative reduction in word error** (8.1% → 4.5%).
+* BiLSTM − v2 rule: **+9.7 points** [8.4, 11.0]. The v2 rule beats the v1 rule by +2.7 [1.7, 3.6].
+* Seed stability: the 3 single models of the selected variant score 94.8–95.4%
+  (mean 95.1%, std 0.3 pts); averaging them (the ensemble) gives 95.5%.
+* 3-class (KEEP / WEAK / DELETE) slot accuracy 96.4%; F1 KEEP 0.97, DELETE 0.97,
+  WEAK 0.85. v1 could not predict WEAK at all.
+* On the easier v1-style split by spelling the ranking is the same (BiLSTM 95.6%,
+  logistic 92.1%).
+
+The model was chosen on the **dev** set (BiLSTM with a rule-feature input, dev
+96.2% vs 96.1% without). On test the plain BiLSTM did slightly better (95.8%),
+but picking it by test score would be leakage, so the dev choice is reported.
+
+### Where the rule fails (error analysis, family-disjoint test)
+
+| Schwa position | Rule accuracy | BiLSTM accuracy |
+|---|---:|---:|
+| First syllable | 100% | 100% |
+| Medial | 81.9% | 93.6% |
+| Word-final | 92.8% | 99.7% |
+
+The rule gets 379 test words wrong; the BiLSTM fixes **287** of them and breaks
+only 28 words the rule got right. Two patterns stand out:
+
+1. **Final schwa after य in Sanskrit-derived words** (प्रिय, आलोकनीय …): the
+   most common single rule error (81 cases). The source marks these as a
+   reduced schwa, and the model fixes 79 of the 81.
+2. **Morpheme boundaries after prefixes** (अव-सादी, नी-रवता, आ-वरण): the
+   rule deletes across the boundary; the dictionary keeps the schwa. The rule
+   cannot see morphology, but the BiLSTM learns these prefixes from spelling.
+
+Remaining model errors are mostly loanwords (ताज़गी, मुलाज़मी) and lexical
+exceptions (महकमा, सूत्र).
+
+## What changed from v1 (and why)
+
+| Area | v1 | v2 |
+|---|---|---|
+| **Model** | Sparse logistic regression on a hand-built ±4-token window; each schwa scored independently | 2-layer **BiLSTM tagger in PyTorch** (symbol + position embeddings, optional Ohala-rule embedding, MLP head) reads the whole word in both directions; ensemble of 3 seeds |
+| **Labels** | KEEP and WEAK merged (binary) | **3-class** KEEP / WEAK / DELETE; binary metrics derived from it for comparability |
+| **Alignment** | Greedy matcher, failed on the first non-schwa mismatch: **1,115 entries (3.4%) discarded** | **Minimum-cost dynamic-programming alignment** with a capped budget of non-schwa repairs, plus transliteration fixes (nukta after vowel sign, ज्ञ → /gy/): **291 discarded (0.9%)**, all genuinely corrupted source rows |
+| **Rule baseline** | Worked on consonant "slots" from a separate parser, so it could not see clusters or initial vowels | Ohala's V C _ C V condition applied to the **same phone tokens the model sees**, right-to-left, compound-aware (hyphen = word boundary); 100% coverage, +2.7 pts |
+| **Split** | By exact spelling: कमल in train, कमला in test (1,153 word families leaked across train/test) | **Family-disjoint**: words sharing a headword prefix (कमल, कमला, कमलनयन) stay together; 0 leaked families |
+| **Evaluation** | Counted the 5,949 words with *no* schwa as automatically "correct", inflating exact match | Only words with at least one schwa; bootstrap CIs, paired significance tests, seed variance, dev-only model selection, error analysis by position and pattern |
+| **Inference** | Per-slot KEEP/DELETE only | Full predicted pronunciation plus 3-class probabilities and a rule-disagreement flag |
+| **Tests** | none | `unittest` suite for alignment, rule and split leakage |
+
+v1 reported 92.6% exact match for its logistic model. Under v2's stricter
+protocol (family split, no free no-schwa words) the same model scores 91.9%,
+so the BiLSTM's gain is measured on harder conditions, against the same
+baseline, on identical test words.
+
+## Data
+
+* `data/source_extra_large.csv` (not committed; run `./scripts/download_data.sh`,
+  which fetches a pinned commit and verifies its checksum): 34,952 Hindi headwords with pronunciations
+  from the public ACL 2020 schwa-deletion repository (Arora, Gessler &
+  Schneider), derived from the McGregor *Oxford Hindi-English Dictionary*.
+  After deduplication and alignment: **26,699 words with 46,323 labelled schwas**
+  (KEEP 21,113 · WEAK 2,791 · DELETE 22,419).
+* Labels come from automatic alignment against dictionary pronunciations, not
+  from native-speaker verification. The scores therefore measure agreement with
+  a dictionary standard, not with contemporary speech.
+* Other files in the same repo were checked: `small_wiktionary.csv` has no
+  pronunciations, and `extra_large_sanskrit_etym.csv` (romanised word →
+  Sanskrit etymon) could later provide true root IDs and tatsama/tadbhava
+  features. Both are leads for v3.
+* Check the dictionary's reuse terms before redistributing derived rows.
+
+## Run it
+
+Requires Python 3.10–3.14 (PyTorch has no wheels for 3.15 yet).
+
+```bash
+python3.13 -m venv .venv && .venv/bin/pip install -e .
+```
+
+Download the dictionary (needed for training and tests, not for prediction):
+
+```bash
+./scripts/download_data.sh
+```
+
+Train every system and write `reports/results.json` and `models/bilstm_ensemble.pt` (about 10 min on a laptop CPU):
+
+```bash
+PYTHONPATH=src .venv/bin/python -m schwa_deletion.train
+```
+
+Predict:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m schwa_deletion.predict कमरा समझना प्रिय
+```
+
+```
+प्रिय  ->  /p r i y ə/
+  #  after  model    P(KEEP) P(WEAK) P(DEL)  Ohala rule
+  1  य      WEAK     0.00    0.99    0.01    DELETE  <- disagrees
+```
+
+Run the tests:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+```
+
+## Layout
+
+```
+src/schwa_deletion/
+  alignment.py   DP alignment of spelling ↔ pronunciation, transliteration
+  rules.py       token-level Ohala rule (v2) + wrapper for the v1 slot rule
+  rule.py        original v1 slot parser/rule (kept for comparison)
+  data.py        loading, word families, leakage-free splits
+  logistic.py    v1's logistic tagger, re-run as a baseline
+  model.py       PyTorch BiLSTM tagger
+  train.py       experiment runner: all systems, CIs, significance, error analysis
+  predict.py     CLI for the trained ensemble
+reports/results.json, reports/train_log.txt
+```
+
+## Limitations and next steps (v3)
+
+* **Verified labels.** Have native speakers verify a stratified sample (see
+  v1's `review_sample.csv`) to measure how much the dictionary standard
+  differs from current speech, and record pronunciation variants explicitly.
+* **True morphology.** Family grouping by shared headword prefix approximates
+  root IDs. Real lemma/morpheme annotation (or the etymology file) would allow
+  a proper root-disjoint split and explicit boundary features.
+* **Models.** A character-level Transformer or CRF output layer, and
+  calibration of the probabilities, are natural next comparisons.
+
+## References
+
+* Ohala, M. (1983). *Aspects of Hindi Phonology*.
+* Narasimhan, Sproat & Kiraz (2004). Schwa-deletion in Hindi text-to-speech synthesis.
+* Arora, Gessler & Schneider (2020). Supervised grapheme-to-phoneme conversion of
+  orthographic schwas in Hindi and Punjabi. ACL. <https://aclanthology.org/2020.acl-main.696/>
+
+## License
+
+Code is released under the [MIT License](LICENSE). Adapted third-party code is credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license covers this repository's code, not the downloaded dictionary data, which keeps its original terms.

@@ -1,0 +1,220 @@
+loaded 26699 words with schwas; counts: {'unique_pairs': 32939, 'no_schwa_words': 5949, 'aligned_words': 26699, 'repair_cost_0': 25530, 'schwa_slots': 46323, 'label_DELETE': 22419, 'label_KEEP': 21113, 'label_WEAK': 2791, 'repair_cost_1': 1151, 'repair_cost_2': 18, 'alignment_failures': 291, 'families': 14522}
+
+=== split by family: train 21360 / dev 2670 / test 2669 words ===
+  logistic trained in 2s
+  training bilstm seed 2026
+    epoch  1 loss 0.3107 dev_exact 0.9307
+    epoch  2 loss 0.1509 dev_exact 0.9457
+    epoch  3 loss 0.1265 dev_exact 0.9502
+    epoch  4 loss 0.1136 dev_exact 0.9468
+    epoch  5 loss 0.1054 dev_exact 0.9539
+    epoch  6 loss 0.0981 dev_exact 0.9588
+    epoch  7 loss 0.0906 dev_exact 0.9592
+    epoch  8 loss 0.0845 dev_exact 0.9558
+    epoch  9 loss 0.0812 dev_exact 0.9539
+    epoch 10 loss 0.0673 dev_exact 0.9581
+    epoch 11 loss 0.0622 dev_exact 0.9562
+    done in 56s
+  training bilstm seed 2027
+    epoch  1 loss 0.3538 dev_exact 0.9094
+    epoch  2 loss 0.1679 dev_exact 0.9472
+    epoch  3 loss 0.1327 dev_exact 0.9509
+    epoch  4 loss 0.1174 dev_exact 0.9524
+    epoch  5 loss 0.1077 dev_exact 0.9543
+    epoch  6 loss 0.0999 dev_exact 0.9513
+    epoch  7 loss 0.0939 dev_exact 0.9509
+    epoch  8 loss 0.0826 dev_exact 0.9573
+    epoch  9 loss 0.0750 dev_exact 0.9517
+    epoch 10 loss 0.0738 dev_exact 0.9554
+    epoch 11 loss 0.0666 dev_exact 0.9577
+    epoch 12 loss 0.0607 dev_exact 0.9581
+    epoch 13 loss 0.0580 dev_exact 0.9577
+    epoch 14 loss 0.0576 dev_exact 0.9558
+    epoch 15 loss 0.0521 dev_exact 0.9588
+    epoch 16 loss 0.0518 dev_exact 0.9569
+    epoch 17 loss 0.0497 dev_exact 0.9562
+    epoch 18 loss 0.0482 dev_exact 0.9566
+    epoch 19 loss 0.0449 dev_exact 0.9566
+    done in 57s
+  training bilstm seed 2028
+    epoch  1 loss 0.3093 dev_exact 0.9255
+    epoch  2 loss 0.1526 dev_exact 0.9502
+    epoch  3 loss 0.1282 dev_exact 0.9509
+    epoch  4 loss 0.1140 dev_exact 0.9566
+    epoch  5 loss 0.1068 dev_exact 0.9517
+    epoch  6 loss 0.0998 dev_exact 0.9521
+    epoch  7 loss 0.0858 dev_exact 0.9558
+    epoch  8 loss 0.0794 dev_exact 0.9547
+    done in 22s
+  training bilstm_rule_feature seed 2026
+    epoch  1 loss 0.2749 dev_exact 0.9270
+    epoch  2 loss 0.1539 dev_exact 0.9404
+    epoch  3 loss 0.1277 dev_exact 0.9487
+    epoch  4 loss 0.1124 dev_exact 0.9476
+    epoch  5 loss 0.1049 dev_exact 0.9569
+    epoch  6 loss 0.0939 dev_exact 0.9532
+    epoch  7 loss 0.0892 dev_exact 0.9584
+    epoch  8 loss 0.0832 dev_exact 0.9536
+    epoch  9 loss 0.0775 dev_exact 0.9573
+    epoch 10 loss 0.0663 dev_exact 0.9562
+    epoch 11 loss 0.0594 dev_exact 0.9588
+    epoch 12 loss 0.0551 dev_exact 0.9584
+    epoch 13 loss 0.0526 dev_exact 0.9607
+    epoch 14 loss 0.0518 dev_exact 0.9588
+    epoch 15 loss 0.0465 dev_exact 0.9584
+    epoch 16 loss 0.0421 dev_exact 0.9599
+    epoch 17 loss 0.0386 dev_exact 0.9603
+    done in 47s
+  training bilstm_rule_feature seed 2027
+    epoch  1 loss 0.2851 dev_exact 0.9161
+    epoch  2 loss 0.1613 dev_exact 0.9427
+    epoch  3 loss 0.1315 dev_exact 0.9468
+    epoch  4 loss 0.1172 dev_exact 0.9491
+    epoch  5 loss 0.1046 dev_exact 0.9498
+    epoch  6 loss 0.0956 dev_exact 0.9524
+    epoch  7 loss 0.0892 dev_exact 0.9506
+    epoch  8 loss 0.0843 dev_exact 0.9536
+    epoch  9 loss 0.0833 dev_exact 0.9558
+    epoch 10 loss 0.0730 dev_exact 0.9566
+    epoch 11 loss 0.0700 dev_exact 0.9539
+    epoch 12 loss 0.0670 dev_exact 0.9528
+    epoch 13 loss 0.0562 dev_exact 0.9562
+    epoch 14 loss 0.0503 dev_exact 0.9566
+    done in 39s
+  training bilstm_rule_feature seed 2028
+    epoch  1 loss 0.2764 dev_exact 0.9307
+    epoch  2 loss 0.1526 dev_exact 0.9472
+    epoch  3 loss 0.1236 dev_exact 0.9461
+    epoch  4 loss 0.1123 dev_exact 0.9494
+    epoch  5 loss 0.1072 dev_exact 0.9509
+    epoch  6 loss 0.0964 dev_exact 0.9487
+    epoch  7 loss 0.0922 dev_exact 0.9581
+    epoch  8 loss 0.0853 dev_exact 0.9502
+    epoch  9 loss 0.0796 dev_exact 0.9592
+    epoch 10 loss 0.0773 dev_exact 0.9547
+    epoch 11 loss 0.0721 dev_exact 0.9536
+    epoch 12 loss 0.0619 dev_exact 0.9569
+    epoch 13 loss 0.0541 dev_exact 0.9566
+    done in 36s
+
+=== split by spelling: train 21360 / dev 2670 / test 2669 words ===
+  logistic trained in 1s
+  training bilstm seed 2026
+    epoch  1 loss 0.3215 dev_exact 0.9258
+    epoch  2 loss 0.1502 dev_exact 0.9446
+    epoch  3 loss 0.1262 dev_exact 0.9513
+    epoch  4 loss 0.1107 dev_exact 0.9506
+    epoch  5 loss 0.1016 dev_exact 0.9536
+    epoch  6 loss 0.0956 dev_exact 0.9562
+    epoch  7 loss 0.0884 dev_exact 0.9588
+    epoch  8 loss 0.0823 dev_exact 0.9562
+    epoch  9 loss 0.0777 dev_exact 0.9607
+    epoch 10 loss 0.0705 dev_exact 0.9588
+    epoch 11 loss 0.0689 dev_exact 0.9573
+    epoch 12 loss 0.0592 dev_exact 0.9607
+    epoch 13 loss 0.0526 dev_exact 0.9610
+    epoch 14 loss 0.0496 dev_exact 0.9622
+    epoch 15 loss 0.0453 dev_exact 0.9625
+    epoch 16 loss 0.0422 dev_exact 0.9596
+    epoch 17 loss 0.0412 dev_exact 0.9610
+    epoch 18 loss 0.0364 dev_exact 0.9603
+    epoch 19 loss 0.0343 dev_exact 0.9637
+    epoch 20 loss 0.0326 dev_exact 0.9618
+    done in 54s
+  training bilstm seed 2027
+    epoch  1 loss 0.3247 dev_exact 0.9116
+    epoch  2 loss 0.1613 dev_exact 0.9521
+    epoch  3 loss 0.1289 dev_exact 0.9524
+    epoch  4 loss 0.1142 dev_exact 0.9551
+    epoch  5 loss 0.1049 dev_exact 0.9592
+    epoch  6 loss 0.0994 dev_exact 0.9569
+    epoch  7 loss 0.0914 dev_exact 0.9599
+    epoch  8 loss 0.0858 dev_exact 0.9588
+    epoch  9 loss 0.0809 dev_exact 0.9543
+    epoch 10 loss 0.0685 dev_exact 0.9562
+    epoch 11 loss 0.0628 dev_exact 0.9622
+    epoch 12 loss 0.0598 dev_exact 0.9607
+    epoch 13 loss 0.0581 dev_exact 0.9551
+    epoch 14 loss 0.0522 dev_exact 0.9566
+    epoch 15 loss 0.0475 dev_exact 0.9566
+    done in 41s
+  training bilstm seed 2028
+    epoch  1 loss 0.3148 dev_exact 0.9049
+    epoch  2 loss 0.1512 dev_exact 0.9438
+    epoch  3 loss 0.1251 dev_exact 0.9517
+    epoch  4 loss 0.1129 dev_exact 0.9457
+    epoch  5 loss 0.1039 dev_exact 0.9551
+    epoch  6 loss 0.0969 dev_exact 0.9502
+    epoch  7 loss 0.0899 dev_exact 0.9547
+    epoch  8 loss 0.0773 dev_exact 0.9610
+    epoch  9 loss 0.0719 dev_exact 0.9599
+    epoch 10 loss 0.0649 dev_exact 0.9588
+    epoch 11 loss 0.0587 dev_exact 0.9610
+    epoch 12 loss 0.0554 dev_exact 0.9588
+    done in 35s
+  training bilstm_rule_feature seed 2026
+    epoch  1 loss 0.2827 dev_exact 0.9311
+    epoch  2 loss 0.1509 dev_exact 0.9453
+    epoch  3 loss 0.1250 dev_exact 0.9498
+    epoch  4 loss 0.1098 dev_exact 0.9483
+    epoch  5 loss 0.0992 dev_exact 0.9581
+    epoch  6 loss 0.0908 dev_exact 0.9528
+    epoch  7 loss 0.0853 dev_exact 0.9566
+    epoch  8 loss 0.0727 dev_exact 0.9573
+    epoch  9 loss 0.0661 dev_exact 0.9577
+    done in 27s
+  training bilstm_rule_feature seed 2027
+    epoch  1 loss 0.2747 dev_exact 0.9266
+    epoch  2 loss 0.1592 dev_exact 0.9464
+    epoch  3 loss 0.1306 dev_exact 0.9502
+    epoch  4 loss 0.1151 dev_exact 0.9554
+    epoch  5 loss 0.1039 dev_exact 0.9543
+    epoch  6 loss 0.0966 dev_exact 0.9491
+    epoch  7 loss 0.0822 dev_exact 0.9562
+    epoch  8 loss 0.0748 dev_exact 0.9577
+    epoch  9 loss 0.0714 dev_exact 0.9536
+    epoch 10 loss 0.0693 dev_exact 0.9592
+    epoch 11 loss 0.0654 dev_exact 0.9599
+    epoch 12 loss 0.0607 dev_exact 0.9603
+    epoch 13 loss 0.0601 dev_exact 0.9588
+    epoch 14 loss 0.0541 dev_exact 0.9573
+    epoch 15 loss 0.0495 dev_exact 0.9558
+    epoch 16 loss 0.0448 dev_exact 0.9599
+    done in 47s
+  training bilstm_rule_feature seed 2028
+    epoch  1 loss 0.2875 dev_exact 0.9206
+    epoch  2 loss 0.1532 dev_exact 0.9506
+    epoch  3 loss 0.1258 dev_exact 0.9562
+    epoch  4 loss 0.1125 dev_exact 0.9464
+    epoch  5 loss 0.1030 dev_exact 0.9569
+    epoch  6 loss 0.0926 dev_exact 0.9554
+    epoch  7 loss 0.0870 dev_exact 0.9532
+    epoch  8 loss 0.0748 dev_exact 0.9599
+    epoch  9 loss 0.0662 dev_exact 0.9573
+    epoch 10 loss 0.0633 dev_exact 0.9610
+    epoch 11 loss 0.0594 dev_exact 0.9618
+    epoch 12 loss 0.0559 dev_exact 0.9592
+    epoch 13 loss 0.0532 dev_exact 0.9603
+    epoch 14 loss 0.0456 dev_exact 0.9584
+    epoch 15 loss 0.0420 dev_exact 0.9588
+    done in 45s
+
+TEST (family-disjoint)        exact    slotAcc  delP     delR     delF1
+  majority_keep          0.2450   0.5164   0.0000   0.0000   0.0000
+  ohala_v1_slot_rule     0.8314   0.8798   0.8430   0.9235   0.8814
+  ohala_v2_rule          0.8580   0.8978   0.8541   0.9511   0.9000
+  logistic_v1_model      0.9194   0.9501   0.9484   0.9484   0.9484
+  bilstm                 0.9580   0.9726   0.9689   0.9746   0.9718
+  bilstm_rule_feature    0.9550   0.9713   0.9651   0.9760   0.9705
+  bilstm_ensemble        0.9550   0.9713   0.9651   0.9760   0.9705
+
+TEST (spelling-disjoint)        exact    slotAcc  delP     delR     delF1
+  majority_keep          0.2428   0.5142   0.0000   0.0000   0.0000
+  ohala_v1_slot_rule     0.8205   0.8743   0.8338   0.9257   0.8774
+  ohala_v2_rule          0.8389   0.8861   0.8382   0.9487   0.8900
+  logistic_v1_model      0.9206   0.9512   0.9472   0.9527   0.9500
+  bilstm                 0.9562   0.9727   0.9666   0.9775   0.9720
+  bilstm_rule_feature    0.9588   0.9740   0.9671   0.9797   0.9734
+  bilstm_ensemble        0.9562   0.9727   0.9666   0.9775   0.9720
+
+saved reports/results.json and models/bilstm_ensemble.pt
