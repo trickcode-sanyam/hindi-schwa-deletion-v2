@@ -1,0 +1,1704 @@
+{
+  "split": "family",
+  "seed": 2026,
+  "test_words": 2669,
+  "conditions": {
+    "context V C _ C V": "exact formula of [C04]; left cluster C(C) as in [N04] (ablation: single C)",
+    "right-to-left, one deletion at a time": "exact ([C04] Convention; [N04] p. 326)",
+    "no morpheme boundary in the left environment": "approximate: boundaries are unknown in the data; spelling hyphens + a prefix/suffix list (oracle variant: dictionary pronunciation hyphens)",
+    "output obeys Hindi phonotactics": "approximate: <=3 consonants [C04], [N04]'s printed illegal clusters, and clusters attested intervocalically in training-split pronunciations",
+    "word-final schwa": "not part of the quoted rule; deleted [N04 p. 324] except [C03] contexts 2-3"
+  },
+  "phonotactics": {
+    "attested_clusters": 767,
+    "file": "reports/ohala_attested_clusters.txt",
+    "max_cluster": 3,
+    "illegal_printed_in_N04": [
+      "rgm",
+      "drk",
+      "lgm",
+      "rvtt",
+      "rktt",
+      "drt",
+      "stksh"
+    ]
+  },
+  "systems": {
+    "majority_keep": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.24503559385537654,
+      "slot_accuracy": 0.5164185639229422,
+      "delete_precision": 0.0,
+      "delete_recall": 0.0,
+      "delete_f1": 0.0,
+      "word_exact_ci95": [
+        0.22929936305732485,
+        0.261521168977145
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.4573117338003503,
+        "per_class_f1": {
+          "KEEP": 0.6276100345500977,
+          "WEAK": 0.0,
+          "DELETE": 0.0
+        },
+        "macro_f1_3class": 0.20920334485003256,
+        "word_exact_3class": 0.1667291120269764
+      }
+    },
+    "ohala_style (old)": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.8579992506556763,
+      "slot_accuracy": 0.8977670753064798,
+      "delete_precision": 0.8540650406504066,
+      "delete_recall": 0.9511090991398823,
+      "delete_f1": 0.8999785821375027,
+      "word_exact_ci95": [
+        0.8445110528287748,
+        0.8711127763207194
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.888353765323993,
+        "per_class_f1": {
+          "KEEP": 0.9325708839647368,
+          "WEAK": 0.0,
+          "DELETE": 0.8999785821375027
+        },
+        "macro_f1_3class": 0.6108498220340798,
+        "word_exact_3class": 0.8448857249906332
+      }
+    },
+    "ohala_1983 core: VC(C)_CV, R-to-L": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.8445110528287748,
+      "slot_accuracy": 0.888353765323993,
+      "delete_precision": 0.8327457892675284,
+      "delete_recall": 0.9624264373019465,
+      "delete_f1": 0.8929021419571608,
+      "word_exact_ci95": [
+        0.8302735106781566,
+        0.858748594979393
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.8857267950963222,
+        "per_class_f1": {
+          "KEEP": 0.935672514619883,
+          "WEAK": 0.0,
+          "DELETE": 0.8929021419571608
+        },
+        "macro_f1_3class": 0.6095248855256813,
+        "word_exact_3class": 0.8418883476957663
+      }
+    },
+    "  + phonotactic filter": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.8621206444361184,
+      "slot_accuracy": 0.9010507880910683,
+      "delete_precision": 0.8561005269558167,
+      "delete_recall": 0.9560887279311906,
+      "delete_f1": 0.9033361847733106,
+      "word_exact_ci95": [
+        0.8486324466092169,
+        0.8752341701011614
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.8907618213660246,
+        "per_class_f1": {
+          "KEEP": 0.9341288782816229,
+          "WEAK": 0.0,
+          "DELETE": 0.9033361847733106
+        },
+        "macro_f1_3class": 0.6124883543516445,
+        "word_exact_3class": 0.8478831022855002
+      }
+    },
+    "  + final-schwa exceptions": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.8890970400899213,
+      "slot_accuracy": 0.9200963222416813,
+      "delete_precision": 0.8916737468139337,
+      "delete_recall": 0.9502037120869171,
+      "delete_f1": 0.9200087661626123,
+      "word_exact_ci95": [
+        0.8771075309104533,
+        0.9014612214312476
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.8881348511383538,
+        "per_class_f1": {
+          "KEEP": 0.9100627469207528,
+          "WEAK": 0.0,
+          "DELETE": 0.9200087661626123
+        },
+        "macro_f1_3class": 0.610023837694455,
+        "word_exact_3class": 0.8433870363431997
+      }
+    },
+    "ohala_1983 (new): + prefix morphology": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.8920944173847883,
+      "slot_accuracy": 0.9233800350262698,
+      "delete_precision": 0.9029042045947118,
+      "delete_recall": 0.942960615663196,
+      "delete_f1": 0.9224977856510187,
+      "word_exact_ci95": [
+        0.8801049082053204,
+        0.9044585987261147
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.8894483362521891,
+        "per_class_f1": {
+          "KEEP": 0.9103448275862068,
+          "WEAK": 0.0,
+          "DELETE": 0.9224977856510187
+        },
+        "macro_f1_3class": 0.6109475377457418,
+        "word_exact_3class": 0.8422630198576245
+      }
+    },
+    "ablation: literal VC_CV (single C)": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.8894717122517797,
+      "slot_accuracy": 0.9218476357267951,
+      "delete_precision": 0.9064969271290606,
+      "delete_recall": 0.9348121321865097,
+      "delete_f1": 0.9204368174726989,
+      "word_exact_ci95": [
+        0.8771075309104533,
+        0.9014612214312476
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.8870402802101576,
+        "per_class_f1": {
+          "KEEP": 0.9075131308517926,
+          "WEAK": 0.0,
+          "DELETE": 0.9204368174726989
+        },
+        "macro_f1_3class": 0.6093166494414972,
+        "word_exact_3class": 0.8381416260771825
+      }
+    },
+    "ablation: phonotactics = printed list only": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.8752341701011614,
+      "slot_accuracy": 0.9113397548161121,
+      "delete_precision": 0.8774058577405858,
+      "delete_recall": 0.9492983250339521,
+      "delete_f1": 0.9119373776908024,
+      "word_exact_ci95": [
+        0.8621206444361184,
+        0.8875983514424878
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.8850700525394045,
+        "per_class_f1": {
+          "KEEP": 0.9121162409186783,
+          "WEAK": 0.0,
+          "DELETE": 0.9119373776908024
+        },
+        "macro_f1_3class": 0.6080178728698269,
+        "word_exact_3class": 0.8373922817534657
+      }
+    },
+    "oracle: dictionary morpheme marks": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.9044585987261147,
+      "slot_accuracy": 0.9308231173380035,
+      "delete_precision": 0.9088552915766739,
+      "delete_recall": 0.95246717971933,
+      "delete_f1": 0.9301503094606542,
+      "word_exact_ci95": [
+        0.8932184338703635,
+        0.9160734357437242
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.8975481611208407,
+        "per_class_f1": {
+          "KEEP": 0.9193919852602488,
+          "WEAK": 0.0,
+          "DELETE": 0.9301503094606542
+        },
+        "macro_f1_3class": 0.616514098240301,
+        "word_exact_3class": 0.8535031847133758
+      }
+    },
+    "logistic": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.9194454852004496,
+      "slot_accuracy": 0.9500875656742557,
+      "delete_precision": 0.9483929379809869,
+      "delete_recall": 0.9483929379809869,
+      "delete_f1": 0.9483929379809869,
+      "word_exact_ci95": [
+        0.9093293368302735,
+        0.9295616335706257
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.9028021015761821,
+        "per_class_f1": {
+          "KEEP": 0.9123201438848922,
+          "WEAK": 0.0,
+          "DELETE": 0.9483929379809869
+        },
+        "macro_f1_3class": 0.620237693955293,
+        "word_exact_3class": 0.8460097414762083
+      }
+    },
+    "bilstm_ensemble (reported; old-rule feature)": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.9550393405769951,
+      "slot_accuracy": 0.9713222416812609,
+      "delete_precision": 0.9650850492390332,
+      "delete_recall": 0.9760072430964237,
+      "delete_f1": 0.970515417510691,
+      "word_exact_ci95": [
+        0.9475365305357811,
+        0.9629168227800674
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.9643169877408057,
+        "per_class_f1": {
+          "KEEP": 0.9726618705035971,
+          "WEAK": 0.8454011741682975,
+          "DELETE": 0.9701459034792369
+        },
+        "macro_f1_3class": 0.9294029827170438,
+        "word_exact_3class": 0.9452978643686774
+      }
+    },
+    "bilstm_plain (retrained)": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.9580367178718622,
+      "slot_accuracy": 0.9726357267950964,
+      "delete_precision": 0.9689468946894689,
+      "delete_recall": 0.974649162516976,
+      "delete_f1": 0.9717896637327917,
+      "word_exact_ci95": [
+        0.9505432746346947,
+        0.9659048332708879
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.9654115586690017,
+        "per_class_f1": {
+          "KEEP": 0.9727142173288655,
+          "WEAK": 0.8521400778210116,
+          "DELETE": 0.9716471647164716
+        },
+        "macro_f1_3class": 0.9321671532887829,
+        "word_exact_3class": 0.9482952416635444
+      }
+    },
+    "bilstm_new_rule_feature": {
+      "words": 2669,
+      "schwa_slots": 4568,
+      "word_exact_match": 0.9542899962532784,
+      "slot_accuracy": 0.9711033274956217,
+      "delete_precision": 0.9696969696969697,
+      "delete_recall": 0.9705749207786328,
+      "delete_f1": 0.9701357466063348,
+      "word_exact_ci95": [
+        0.9460472086923941,
+        0.9621581116523042
+      ],
+      "three_class": {
+        "slot_accuracy_3class": 0.9638791593695272,
+        "per_class_f1": {
+          "KEEP": 0.9711286089238845,
+          "WEAK": 0.8483685220729366,
+          "DELETE": 0.970614828209765
+        },
+        "macro_f1_3class": 0.9300373197355287,
+        "word_exact_3class": 0.9434245035593856
+      }
+    }
+  },
+  "significance": {
+    "bilstm_vs_ohala_1983": {
+      "mean_diff": 0.06294492319220682,
+      "ci95": [
+        0.05207006369426742,
+        0.07455976020981636
+      ],
+      "p_one_sided_A_gt_B": 0.0,
+      "p_two_sided": 0.0,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 207,
+      "A_wrong_B_right": 39
+    },
+    "bilstm_vs_logistic": {
+      "mean_diff": 0.035593855376545525,
+      "ci95": [
+        0.026601723491944562,
+        0.04496065942300487
+      ],
+      "p_one_sided_A_gt_B": 0.0,
+      "p_two_sided": 0.0,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 127,
+      "A_wrong_B_right": 32
+    },
+    "bilstm_vs_ohala_style": {
+      "mean_diff": 0.09704008992131885,
+      "ci95": [
+        0.08466654177594596,
+        0.10977894342450356
+      ],
+      "p_one_sided_A_gt_B": 0.0,
+      "p_two_sided": 0.0,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 287,
+      "A_wrong_B_right": 28
+    },
+    "logistic_vs_ohala_1983": {
+      "mean_diff": 0.027351067815661295,
+      "ci95": [
+        0.015361558636193373,
+        0.03934057699512927
+      ],
+      "p_one_sided_A_gt_B": 0.0,
+      "p_two_sided": 0.0,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 169,
+      "A_wrong_B_right": 96
+    },
+    "ohala_1983_vs_ohala_style": {
+      "mean_diff": 0.034095166729112024,
+      "ci95": [
+        0.0239790183589359,
+        0.04458598726114649
+      ],
+      "p_one_sided_A_gt_B": 0.0,
+      "p_two_sided": 0.0,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 146,
+      "A_wrong_B_right": 55
+    },
+    "alt_bilstm_vs_ohala_1983": {
+      "mean_diff": 0.06594230048707381,
+      "ci95": [
+        0.054702135631322646,
+        0.07718246534282514
+      ],
+      "p_one_sided_A_gt_B": 0.0,
+      "p_two_sided": 0.0,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 210,
+      "A_wrong_B_right": 34
+    },
+    "alt_bilstm_vs_logistic": {
+      "mean_diff": 0.03859123267141251,
+      "ci95": [
+        0.0295991007868116,
+        0.0479580367178718
+      ],
+      "p_one_sided_A_gt_B": 0.0,
+      "p_two_sided": 0.0,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 132,
+      "A_wrong_B_right": 29
+    },
+    "new_rule_feature_vs_reported_bilstm": {
+      "mean_diff": -0.0007493443237167478,
+      "ci95": [
+        -0.005994754589733975,
+        0.004496065942300453
+      ],
+      "p_one_sided_A_gt_B": 0.6443,
+      "p_two_sided": 0.83,
+      "resamples": 10000,
+      "p_resolution": 0.0001,
+      "A_right_B_wrong": 23,
+      "A_wrong_B_right": 25
+    }
+  },
+  "bilstm_runs": {
+    "bilstm_plain (retrained)": {
+      "single_seed_test_word_exact": [
+        0.9531659797677032,
+        0.9572873735481454,
+        0.9512926189584114
+      ],
+      "dev_word_exact": 0.9610486891385768
+    },
+    "bilstm_new_rule_feature": {
+      "single_seed_test_word_exact": [
+        0.9456725365305357,
+        0.9509179467965531,
+        0.9554140127388535
+      ],
+      "dev_word_exact": 0.9588014981273408
+    },
+    "dev_selected_variant": "bilstm_plain (retrained)"
+  },
+  "morphology_approximation": {
+    "prefixes_used": [
+      "अति",
+      "अधि",
+      "अनु",
+      "अप",
+      "अभि",
+      "अव",
+      "आ",
+      "उत्",
+      "उद्",
+      "उप",
+      "निर्",
+      "निष्",
+      "परा",
+      "परि",
+      "प्र",
+      "प्रति",
+      "वि",
+      "सम्",
+      "सं",
+      "सु",
+      "सह",
+      "अन",
+      "स्व"
+    ],
+    "suffixes_used": [],
+    "prefix_selection_on_train": {
+      "अति": {
+        "matches": 20,
+        "dictionary_marks_boundary": 20,
+        "precision": 1.0
+      },
+      "अधि": {
+        "matches": 36,
+        "dictionary_marks_boundary": 30,
+        "precision": 0.8333333333333334
+      },
+      "अनु": {
+        "matches": 109,
+        "dictionary_marks_boundary": 95,
+        "precision": 0.8715596330275229
+      },
+      "अप": {
+        "matches": 76,
+        "dictionary_marks_boundary": 50,
+        "precision": 0.6578947368421053
+      },
+      "अपि": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "अभि": {
+        "matches": 72,
+        "dictionary_marks_boundary": 72,
+        "precision": 1.0
+      },
+      "अव": {
+        "matches": 74,
+        "dictionary_marks_boundary": 61,
+        "precision": 0.8243243243243243
+      },
+      "आ": {
+        "matches": 360,
+        "dictionary_marks_boundary": 182,
+        "precision": 0.5055555555555555
+      },
+      "उत्": {
+        "matches": 46,
+        "dictionary_marks_boundary": 40,
+        "precision": 0.8695652173913043
+      },
+      "उद्": {
+        "matches": 24,
+        "dictionary_marks_boundary": 23,
+        "precision": 0.9583333333333334
+      },
+      "उप": {
+        "matches": 90,
+        "dictionary_marks_boundary": 72,
+        "precision": 0.8
+      },
+      "दुर्": {
+        "matches": 2,
+        "dictionary_marks_boundary": 2,
+        "precision": 1.0
+      },
+      "दुस्": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "दुष्": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "नि": {
+        "matches": 447,
+        "dictionary_marks_boundary": 108,
+        "precision": 0.24161073825503357
+      },
+      "निर्": {
+        "matches": 85,
+        "dictionary_marks_boundary": 85,
+        "precision": 1.0
+      },
+      "निस्": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "निष्": {
+        "matches": 49,
+        "dictionary_marks_boundary": 44,
+        "precision": 0.8979591836734694
+      },
+      "परा": {
+        "matches": 24,
+        "dictionary_marks_boundary": 15,
+        "precision": 0.625
+      },
+      "परि": {
+        "matches": 159,
+        "dictionary_marks_boundary": 158,
+        "precision": 0.9937106918238994
+      },
+      "प्र": {
+        "matches": 601,
+        "dictionary_marks_boundary": 374,
+        "precision": 0.6222961730449251
+      },
+      "प्रति": {
+        "matches": 148,
+        "dictionary_marks_boundary": 146,
+        "precision": 0.9864864864864865
+      },
+      "वि": {
+        "matches": 355,
+        "dictionary_marks_boundary": 317,
+        "precision": 0.8929577464788733
+      },
+      "सम्": {
+        "matches": 24,
+        "dictionary_marks_boundary": 17,
+        "precision": 0.7083333333333334
+      },
+      "सं": {
+        "matches": 225,
+        "dictionary_marks_boundary": 201,
+        "precision": 0.8933333333333333
+      },
+      "सु": {
+        "matches": 196,
+        "dictionary_marks_boundary": 99,
+        "precision": 0.5051020408163265
+      },
+      "अंतर्": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "अन्तर्": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "कु": {
+        "matches": 171,
+        "dictionary_marks_boundary": 36,
+        "precision": 0.21052631578947367
+      },
+      "सह": {
+        "matches": 32,
+        "dictionary_marks_boundary": 21,
+        "precision": 0.65625
+      },
+      "पर": {
+        "matches": 51,
+        "dictionary_marks_boundary": 2,
+        "precision": 0.0392156862745098
+      },
+      "अ": {
+        "matches": 1541,
+        "dictionary_marks_boundary": 495,
+        "precision": 0.3212199870214147
+      },
+      "अन": {
+        "matches": 71,
+        "dictionary_marks_boundary": 42,
+        "precision": 0.5915492957746479
+      },
+      "स": {
+        "matches": 656,
+        "dictionary_marks_boundary": 78,
+        "precision": 0.11890243902439024
+      },
+      "महा": {
+        "matches": 4,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "स्व": {
+        "matches": 46,
+        "dictionary_marks_boundary": 26,
+        "precision": 0.5652173913043478
+      },
+      "सत्": {
+        "matches": 14,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "सद्": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "बे": {
+        "matches": 29,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "ना": {
+        "matches": 67,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "ला": {
+        "matches": 17,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "बद": {
+        "matches": 8,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "कम": {
+        "matches": 9,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "ग़ैर": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "हम": {
+        "matches": 1,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "हर": {
+        "matches": 19,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "दर": {
+        "matches": 14,
+        "dictionary_marks_boundary": 5,
+        "precision": 0.35714285714285715
+      },
+      "बा": {
+        "matches": 36,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      }
+    },
+    "suffix_selection_on_train": {
+      "करण": {
+        "matches": 57,
+        "dictionary_marks_boundary": 8,
+        "precision": 0.14035087719298245
+      },
+      "जनक": {
+        "matches": 0,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "तया": {
+        "matches": 2,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "पना": {
+        "matches": 46,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "पन": {
+        "matches": 250,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "कर": {
+        "matches": 16,
+        "dictionary_marks_boundary": 3,
+        "precision": 0.1875
+      },
+      "वत": {
+        "matches": 11,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "मय": {
+        "matches": 6,
+        "dictionary_marks_boundary": 1,
+        "precision": 0.16666666666666666
+      },
+      "गत": {
+        "matches": 12,
+        "dictionary_marks_boundary": 7,
+        "precision": 0.5833333333333334
+      },
+      "तर": {
+        "matches": 24,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      },
+      "तम": {
+        "matches": 7,
+        "dictionary_marks_boundary": 0,
+        "precision": 0.0
+      }
+    },
+    "rule": "keep a candidate if >= 20 training matches and the dictionary marks the boundary in >= 50%",
+    "test_words_with_spelling_boundary": 271,
+    "test_words_with_spelling_hyphen": 22,
+    "test_words_whose_rule_output_changes": 54,
+    "test_words_changed_and_now_right": 29,
+    "test_words_changed_and_now_wrong": 21,
+    "boundary_precision_vs_dictionary_marks": 0.7232472324723247,
+    "boundary_recall_vs_dictionary_marks": 0.43555555555555553,
+    "test_words_with_dictionary_marks": 411
+  },
+  "error_analysis": {
+    "accuracy_by_position": {
+      "bilstm/first-syllable": {
+        "accuracy": 1.0,
+        "n": 1098
+      },
+      "bilstm/medial": {
+        "accuracy": 0.9363636363636364,
+        "n": 1980
+      },
+      "bilstm/word-final": {
+        "accuracy": 0.9966442953020134,
+        "n": 1490
+      },
+      "ohala_1983/first-syllable": {
+        "accuracy": 1.0,
+        "n": 1098
+      },
+      "ohala_1983/medial": {
+        "accuracy": 0.8338383838383838,
+        "n": 1980
+      },
+      "ohala_1983/word-final": {
+        "accuracy": 0.9859060402684564,
+        "n": 1490
+      },
+      "ohala_style/first-syllable": {
+        "accuracy": 1.0,
+        "n": 1098
+      },
+      "ohala_style/medial": {
+        "accuracy": 0.8186868686868687,
+        "n": 1980
+      },
+      "ohala_style/word-final": {
+        "accuracy": 0.9275167785234899,
+        "n": 1490
+      }
+    },
+    "new_rule_wrong_words": 288,
+    "new_rule_error_types": {
+      "medial: false deletion": 216,
+      "medial: missed deletion": 113,
+      "word-final: missed deletion": 13,
+      "word-final: false deletion": 8
+    },
+    "new_rule_top_error_patterns": [
+      {
+        "pattern": "false deletion after म, before n",
+        "count": 10
+      },
+      {
+        "pattern": "false deletion after य, before t (gold WEAK)",
+        "count": 9
+      },
+      {
+        "pattern": "missed deletion after र, before #",
+        "count": 8
+      },
+      {
+        "pattern": "false deletion after क, before r",
+        "count": 7
+      },
+      {
+        "pattern": "missed deletion after ट, before p",
+        "count": 6
+      },
+      {
+        "pattern": "false deletion after प, before tt",
+        "count": 6
+      },
+      {
+        "pattern": "false deletion after क, before t (gold WEAK)",
+        "count": 6
+      },
+      {
+        "pattern": "false deletion after र, before t (gold WEAK)",
+        "count": 6
+      },
+      {
+        "pattern": "false deletion after र, before n (gold WEAK)",
+        "count": 6
+      },
+      {
+        "pattern": "false deletion after र, before p (gold WEAK)",
+        "count": 5
+      },
+      {
+        "pattern": "false deletion after प, before y (gold WEAK)",
+        "count": 5
+      },
+      {
+        "pattern": "missed deletion after ल, before #",
+        "count": 4
+      },
+      {
+        "pattern": "missed deletion after र, before t",
+        "count": 4
+      },
+      {
+        "pattern": "false deletion after न, before v (gold WEAK)",
+        "count": 4
+      },
+      {
+        "pattern": "false deletion after ल, before t (gold WEAK)",
+        "count": 4
+      }
+    ],
+    "new_right_old_wrong": 146,
+    "old_right_new_wrong": 55,
+    "new_right_old_wrong_by_cause": {
+      "phonotactic filter": 15,
+      "final-schwa exceptions": 84,
+      "ohala_1983 (new): + prefix morphology": 28,
+      "ohala_1983 core: VC(C)_CV, R-to-L": 19
+    },
+    "old_right_new_wrong_by_cause": {
+      "final-schwa exceptions": 13,
+      "ohala_1983 core: VC(C)_CV, R-to-L": 10,
+      "phonotactic filter": 11,
+      "ohala_1983 (new): + prefix morphology": 21
+    },
+    "examples_new_right_old_wrong": [
+      {
+        "word": "अवसादी",
+        "source_pron": "a v @ - s aa d ii",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "अवमूल्यन",
+        "source_pron": "a v @ - m uu l y a n",
+        "gold": [
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "DEL",
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "नीरंध्र",
+        "source_pron": "n ii - r a n dh r @",
+        "gold": [
+          "KEEP",
+          "KEEP"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "आवरण",
+        "source_pron": "aa - v @ r a n",
+        "gold": [
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "DEL",
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "अनरखा",
+        "source_pron": "a n - r a kh aa",
+        "gold": [
+          "DEL",
+          "KEEP"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "DEL",
+          "KEEP"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "चौंधला",
+        "source_pron": "c O n dh l aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "KEEP"
+        ],
+        "new": [
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 core: VC(C)_CV, R-to-L"
+      },
+      {
+        "word": "चौंधलाना",
+        "source_pron": "c O n dh l aa n aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "KEEP"
+        ],
+        "new": [
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 core: VC(C)_CV, R-to-L"
+      },
+      {
+        "word": "गांभीर्य",
+        "source_pron": "g aa m bh ii r y @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "जातित्व",
+        "source_pron": "j aa t i t v @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "जातीय",
+        "source_pron": "j aa t ii y @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "जात्य",
+        "source_pron": "j aa t y a",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "मींचना",
+        "source_pron": "m ii n c n aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "KEEP"
+        ],
+        "new": [
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 core: VC(C)_CV, R-to-L"
+      },
+      {
+        "word": "याथार्थ्य",
+        "source_pron": "y aa th aa r th y @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "वाक़या",
+        "source_pron": "v aa q a y aa",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "वाक़यात",
+        "source_pron": "v aa q a y aa t",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "DEL",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "वाक्य",
+        "source_pron": "v aa k y @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "मरहठा",
+        "source_pron": "m a r h a tth aa",
+        "gold": [
+          "KEEP",
+          "DEL",
+          "KEEP"
+        ],
+        "old": [
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "DEL",
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "मरहठी",
+        "source_pron": "m a r h a tth ii",
+        "gold": [
+          "KEEP",
+          "DEL",
+          "KEEP"
+        ],
+        "old": [
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "DEL",
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "विगति",
+        "source_pron": "v i - g a t i",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "आदित्य",
+        "source_pron": "aa d i t y @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "पींजना",
+        "source_pron": "p ii n j n aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "KEEP"
+        ],
+        "new": [
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 core: VC(C)_CV, R-to-L"
+      },
+      {
+        "word": "निर्माल्य",
+        "source_pron": "n i r - m aa l y @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "भेद्य",
+        "source_pron": "bh e d y @",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "गूढ़त्व",
+        "source_pron": "g uu rrh a t v @",
+        "gold": [
+          "KEEP",
+          "KEEP"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "आमदिया",
+        "source_pron": "aa m @ d i y aa",
+        "gold": [
+          "KEEP"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      }
+    ],
+    "examples_old_right_new_wrong": [
+      {
+        "word": "चुक्र",
+        "source_pron": "c u k r",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "अंधकार",
+        "source_pron": "a n dh @ k aa r",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "DEL",
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 core: VC(C)_CV, R-to-L"
+      },
+      {
+        "word": "मुलहठी",
+        "source_pron": "m u l a h tth ii",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "DEL",
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "नहछू",
+        "source_pron": "n a h ch uu",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "वसुंधरा",
+        "source_pron": "v a s u n dh a r aa",
+        "gold": [
+          "KEEP",
+          "KEEP"
+        ],
+        "old": [
+          "KEEP",
+          "KEEP"
+        ],
+        "new": [
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 core: VC(C)_CV, R-to-L"
+      },
+      {
+        "word": "अक़्ल",
+        "source_pron": "a q l",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "उज़्र",
+        "source_pron": "u z r",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "सूत्र",
+        "source_pron": "s uu t r",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "सुसरा",
+        "source_pron": "s u s r aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "सुसरालिया",
+        "source_pron": "s u s r aa l i y aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "सुसरी",
+        "source_pron": "s u s r ii",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "सुनना",
+        "source_pron": "s u n n aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "फ़ख़्र",
+        "source_pron": "f a x r",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "नुक़्ल",
+        "source_pron": "n u q l",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "पौढना",
+        "source_pron": "p O rrh n aa",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "पत्र",
+        "source_pron": "p a t r",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "नकघिसनी",
+        "source_pron": "n a k gh i s n ii",
+        "gold": [
+          "KEEP",
+          "DEL",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "सुनसार",
+        "source_pron": "s u n s aa r",
+        "gold": [
+          "DEL",
+          "DEL"
+        ],
+        "old": [
+          "DEL",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 (new): + prefix morphology"
+      },
+      {
+        "word": "निछत्र",
+        "source_pron": "n i ch a t r",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "गांधर्व",
+        "source_pron": "g aa n dh a r v",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "एकत्तरा",
+        "source_pron": "e k a t t a r aa",
+        "gold": [
+          "KEEP",
+          "KEEP"
+        ],
+        "old": [
+          "KEEP",
+          "KEEP"
+        ],
+        "new": [
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "ohala_1983 core: VC(C)_CV, R-to-L"
+      },
+      {
+        "word": "तिफ़्ल",
+        "source_pron": "t i f l",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "final-schwa exceptions"
+      },
+      {
+        "word": "पतझड़",
+        "source_pron": "p a t jh a rr",
+        "gold": [
+          "KEEP",
+          "DEL",
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL",
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP",
+          "KEEP",
+          "DEL"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "लगसी",
+        "source_pron": "l a g s ii",
+        "gold": [
+          "KEEP",
+          "DEL"
+        ],
+        "old": [
+          "KEEP",
+          "DEL"
+        ],
+        "new": [
+          "KEEP",
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      },
+      {
+        "word": "पेवसी",
+        "source_pron": "p e v s ii",
+        "gold": [
+          "DEL"
+        ],
+        "old": [
+          "DEL"
+        ],
+        "new": [
+          "KEEP"
+        ],
+        "changed_by": "phonotactic filter"
+      }
+    ],
+    "bilstm_fixes_of_new_rule_errors": 207
+  },
+  "notes": {
+    "reported_bilstm": "saved ensemble, selected on dev in train.py; rule feature = old ohala_style",
+    "bootstrap": "word_exact_ci95: 2,000 resamples (as in train.py); paired tests: 10,000"
+  }
+}

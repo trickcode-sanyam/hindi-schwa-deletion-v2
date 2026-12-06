@@ -14,7 +14,7 @@ import torch
 from .alignment import LABELS, AlignmentError, orthographic_tokens
 from .data import Word
 from .model import SchwaTagger, Vocab
-from .rules import ohala_tokens
+from .rules import ohala_style as ohala_tokens  # the feature the saved model was trained with
 from .train import predict_probs
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -68,7 +68,7 @@ def show(result: dict) -> None:
     if not result["slots"]:
         print("  (no inherent schwas)")
         return
-    print("  #  after  model    P(KEEP) P(WEAK) P(DEL)  Ohala rule")
+    print("  #  after  model    P(KEEP) P(WEAK) P(DEL)  Ohala-style")
     for i, s in enumerate(result["slots"], 1):
         flag = "" if (s["label"] == "DELETE") == (s["rule"] == "DELETE") else "  <- disagrees"
         print(f"  {i}  {s['consonant']:<5}  {s['label']:<7}  {s['p']['KEEP']:.2f}    "

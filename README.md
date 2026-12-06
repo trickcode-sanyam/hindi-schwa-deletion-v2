@@ -16,15 +16,22 @@ number below comes from `reports/results.json`, produced by one command.
 | System | Words fully correct | Slot accuracy | DELETE P | DELETE R | DELETE F1 |
 |---|---:|---:|---:|---:|---:|
 | Majority class (always KEEP) | 24.5% | 51.6% | n/a | 0 | 0 |
-| Ohala rule, v1 implementation | 83.1% | 88.0% | 84.3% | 92.4% | 88.1% |
-| Ohala rule, **v2 implementation** | 85.8% | 89.8% | 85.4% | 95.1% | 90.0% |
+| Ohala-style rule, v1 implementation (simplified) | 83.1% | 88.0% | 84.3% | 92.4% | 88.1% |
+| Ohala-style rule, v2 implementation (simplified) | 85.8% | 89.8% | 85.4% | 95.1% | 90.0% |
+| **Ohala's (1983) rule, approximate morpheme boundaries** | 89.2% | 92.3% | 90.3% | 94.3% | 92.2% |
 | Logistic regression (v1's model) | 91.9% | 95.0% | 94.8% | 94.8% | 94.8% |
 | **BiLSTM ensemble (v2)** | **95.5%** | **97.1%** | **96.5%** | **97.6%** | **97.1%** |
 
 * 95% bootstrap CI for BiLSTM exact match: **94.8 – 96.3%** (logistic: 90.9 – 93.0%).
 * Paired bootstrap, BiLSTM − logistic: **+3.6 points** [2.7, 4.5], p < 0.001.
   That is a **44% relative reduction in word error** (8.1% → 4.5%).
-* BiLSTM − v2 rule: **+9.7 points** [8.4, 11.0]. The v2 rule beats the v1 rule by +2.7 [1.7, 3.6].
+* BiLSTM − Ohala's (1983) rule: **+6.3 points** [5.2, 7.5], p < 0.0001 (paired bootstrap,
+  10,000 resamples). Against the simplified Ohala-style rule: +9.7 [8.4, 11.0].
+* Ohala's rule here follows the published statement (V C(C) _ C V, right to left, no morpheme
+  boundary on the left, phonotactic filter). Morpheme boundaries are approximated from the
+  spelling; with the dictionary's own boundary marks it reaches 90.5%. Sources, choices and
+  full results: [reports/ohala_1983.md](reports/ohala_1983.md)
+  (`python -m schwa_deletion.reevaluate`).
 * Seed stability: the 3 single models of the selected variant score 94.8–95.4%
   (mean 95.1%, std 0.3 pts); averaging them (the ensemble) gives 95.5%.
 * 3-class (KEEP / WEAK / DELETE) slot accuracy 96.4%; F1 KEEP 0.97, DELETE 0.97,
@@ -38,13 +45,14 @@ but picking it by test score would be leakage, so the dev choice is reported.
 
 ### Where the rule fails (error analysis, family-disjoint test)
 
-| Schwa position | Rule accuracy | BiLSTM accuracy |
-|---|---:|---:|
-| First syllable | 100% | 100% |
-| Medial | 81.9% | 93.6% |
-| Word-final | 92.8% | 99.7% |
+| Schwa position | Ohala-style rule | Ohala (1983) rule | BiLSTM accuracy |
+|---|---:|---:|---:|
+| First syllable | 100% | 100% | 100% |
+| Medial | 81.9% | 83.4% | 93.6% |
+| Word-final | 92.8% | 98.6% | 99.7% |
 
-The rule gets 379 test words wrong; the BiLSTM fixes **287** of them and breaks
+The Ohala (1983) rule gets 288 test words wrong, and the BiLSTM fixes 207 of them. The
+figures below are for the simplified Ohala-style rule: it gets 379 test words wrong; the BiLSTM fixes **287** of them and breaks
 only 28 words the rule got right. Two patterns stand out:
 
 1. **Final schwa after य in Sanskrit-derived words** (प्रिय, आलोकनीय …): the
@@ -61,10 +69,10 @@ exceptions (महकमा, सूत्र).
 
 | Area | v1 | v2 |
 |---|---|---|
-| **Model** | Sparse logistic regression on a hand-built ±4-token window; each schwa scored independently | 2-layer **BiLSTM tagger in PyTorch** (symbol + position embeddings, optional Ohala-rule embedding, MLP head) reads the whole word in both directions; ensemble of 3 seeds |
+| **Model** | Sparse logistic regression on a hand-built ±4-token window; each schwa scored independently | 2-layer **BiLSTM tagger in PyTorch** (symbol + position embeddings, optional Ohala-style-rule embedding, MLP head) reads the whole word in both directions; ensemble of 3 seeds |
 | **Labels** | KEEP and WEAK merged (binary) | **3-class** KEEP / WEAK / DELETE; binary metrics derived from it for comparability |
 | **Alignment** | Greedy matcher, failed on the first non-schwa mismatch: **1,115 entries (3.4%) discarded** | **Minimum-cost dynamic-programming alignment** with a capped budget of non-schwa repairs, plus transliteration fixes (nukta after vowel sign, ज्ञ → /gy/): **291 discarded (0.9%)**, all genuinely corrupted source rows |
-| **Rule baseline** | Worked on consonant "slots" from a separate parser, so it could not see clusters or initial vowels | Ohala's V C _ C V condition applied to the **same phone tokens the model sees**, right-to-left, compound-aware (hyphen = word boundary); 100% coverage, +2.7 pts |
+| **Rule baseline** | Worked on consonant "slots" from a separate parser, so it could not see clusters or initial vowels | Simplified V C _ C V condition on the **same phone tokens the model sees**, right-to-left, compound-aware (hyphen = word boundary); 100% coverage, +2.7 pts. Plus Ohala's full rule with its morpheme and phonotactic conditions (`ohala.py`), +3.4 pts more |
 | **Split** | By exact spelling: कमल in train, कमला in test (1,153 word families leaked across train/test) | **Family-disjoint**: words sharing a headword prefix (कमल, कमला, कमलनयन) stay together; 0 leaked families |
 | **Evaluation** | Counted the 5,949 words with *no* schwa as automatically "correct", inflating exact match | Only words with at least one schwa; bootstrap CIs, paired significance tests, seed variance, dev-only model selection, error analysis by position and pattern |
 | **Inference** | Per-slot KEEP/DELETE only | Full predicted pronunciation plus 3-class probabilities and a rule-disagreement flag |
@@ -120,7 +128,7 @@ PYTHONPATH=src .venv/bin/python -m schwa_deletion.predict कमरा समझ
 
 ```
 प्रिय  ->  /p r i y ə/
-  #  after  model    P(KEEP) P(WEAK) P(DEL)  Ohala rule
+  #  after  model    P(KEEP) P(WEAK) P(DEL)  Ohala-style
   1  य      WEAK     0.00    0.99    0.01    DELETE  <- disagrees
 ```
 
@@ -135,7 +143,9 @@ PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
 ```
 src/schwa_deletion/
   alignment.py   DP alignment of spelling ↔ pronunciation, transliteration
-  rules.py       token-level Ohala rule (v2) + wrapper for the v1 slot rule
+  rules.py       simplified token-level Ohala-style rule (v2) + wrapper for the v1 slot rule
+  ohala.py       Ohala's (1983) rule with its conditions, from cited sources
+  reevaluate.py  scores old vs new rule, logistic, BiLSTMs; writes reports/results_ohala.json
   rule.py        original v1 slot parser/rule (kept for comparison)
   data.py        loading, word families, leakage-free splits
   logistic.py    v1's logistic tagger, re-run as a baseline

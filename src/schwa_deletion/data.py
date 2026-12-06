@@ -64,6 +64,7 @@ def load_words(source: Path) -> tuple[list[Word], dict[str, int]]:
                 spelling, pron, tokens,
                 tuple(LABEL_ID[label] for label in aligned.labels),
                 aligned.repair_cost,
+                extra={"pron_boundaries": aligned.pron_boundaries},
             ))
     assign_families(words)
     counts["families"] = len({w.family for w in words})

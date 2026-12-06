@@ -1,0 +1,771 @@
+# Consonant clusters attested between two vowels in the TRAINING-split pronunciations
+# (McGregor dictionary via Arora et al. 2020). Used as the 'allowed clusters' list of
+# ohala_1983; also capped at 3 consonants and minus the clusters printed as
+# illegal in Narasimhan et al. (2004): rgm, drk, lgm, rvtt, rktt, drt, stksh
+Gh b
+Gh l
+Gh m
+Gh n
+Gh r
+b b
+b bh
+b d
+b dd
+b dh
+b g
+b h
+b j
+b k
+b l
+b n
+b q
+b r
+b rr
+b s
+b sh
+b t
+b tt
+b v
+b z
+bh k
+bh l
+bh n
+bh r
+bh v
+bh y
+c c
+c ch
+c ch v
+c h
+c k
+c l
+c m
+c n
+c p
+c r
+c rr
+c tt
+c v
+c y
+ch k
+ch l
+ch m
+ch n
+ch r
+ch rr
+ch t
+ch v
+d b
+d bh
+d bh r
+d d
+d dh
+d g
+d g r
+d gh
+d h
+d k
+d l
+d m
+d n
+d ph
+d q
+d r
+d r y
+d rr
+d s
+d sh
+d t
+d v
+d y
+dd dd
+dd ddh
+dd g
+dd l
+dd m
+dd y
+ddh y
+dh k
+dh m
+dh n
+dh p
+dh r
+dh v
+dh y
+f Gh
+f f
+f g
+f h
+f l
+f n
+f q
+f r
+f s
+f sh
+f t
+f t g
+f tt
+f v
+f z
+g b
+g bh
+g c
+g ch
+g d
+g dd
+g dh
+g g
+g g r
+g h
+g j
+g l
+g m
+g n
+g p
+g r
+g rr
+g t
+g v
+g y
+g z
+gh ch
+gh l
+gh n
+gh r
+gh rr
+gh y
+h b
+h bh
+h c
+h d
+h dd
+h f
+h g
+h j
+h k
+h l
+h m
+h n
+h n d
+h n dd
+h n t
+h p
+h ph
+h q
+h r
+h r b
+h rr
+h s
+h s n
+h s p r
+h s r
+h sh
+h sh v
+h t
+h t r
+h tt
+h v
+h y
+h z
+j b
+j d
+j dh
+j g
+j h
+j j
+j j v
+j jh
+j l
+j m
+j n
+j p
+j r
+j rr
+j v
+j y
+jh k
+jh l
+jh n
+jh p
+jh r
+jh rr
+jh v
+k b
+k bh
+k c
+k d
+k dd
+k dh
+k h
+k jh
+k k
+k k h
+k kh
+k kh n
+k l
+k m
+k n
+k p
+k r
+k rr
+k s
+k sh
+k sh m
+k sh n
+k sh y
+k t
+k t r
+k th
+k tt
+k tth
+k v
+k y
+kh b
+kh c
+kh dh
+kh l
+kh m
+kh n
+kh p
+kh r
+kh rr
+kh s
+kh tt
+kh v
+kh y
+l Gh
+l b
+l bh
+l bh y
+l c
+l ch
+l d
+l dd
+l dh
+l f
+l f n
+l g
+l h
+l h n
+l h v
+l j
+l jh
+l k
+l kh
+l l
+l l p
+l m
+l n
+l p
+l ph
+l q
+l r
+l rr
+l s
+l t
+l th
+l tt
+l tth
+l v
+l y
+l z
+m Gh
+m b
+m bh
+m bh l
+m bh n
+m bh r
+m c
+m ch
+m d
+m d r
+m dd
+m ddh
+m dh
+m g
+m gh
+m h
+m h l
+m h n
+m h rr
+m j
+m jh
+m k
+m kh
+m l
+m m
+m n
+m p
+m p k
+m p l
+m p n
+m p r
+m p rr
+m ph
+m ph n
+m q
+m r
+m rr
+m s
+m sh
+m t
+m th
+m tt
+m tth
+m v
+m v r
+m x
+m y
+m z
+n b
+n bh
+n c
+n c k
+n c l
+n c n
+n c p
+n c r
+n c rr
+n c v
+n ch
+n ch n
+n d
+n d k
+n d l
+n d n
+n d ph
+n d r
+n d s
+n d v
+n d y
+n dd
+n dd b
+n dd l
+n dd m
+n dd n
+n dd p
+n dd r
+n dd v
+n dd y
+n ddh
+n ddh k
+n ddh m
+n ddh n
+n dh
+n dh k
+n dh l
+n dh n
+n dh r
+n dh v
+n dh y
+n g
+n gh
+n h
+n h n
+n h r
+n h rr
+n h v
+n j
+n j n
+n j r
+n j rr
+n jh
+n k
+n kh
+n m
+n m r
+n n
+n n y
+n p
+n p r
+n ph
+n q
+n r
+n rr
+n s
+n s k r
+n s l
+n s n
+n s p
+n s r
+n s rr
+n s t
+n s th
+n s v
+n s y
+n sh
+n sh c
+n sh r
+n t
+n t n
+n t r
+n t r y
+n t rr
+n t s
+n t v
+n t y
+n th
+n th n
+n th v
+n tt
+n tt m
+n tt n
+n tt v
+n tth
+n tth l
+n tth n
+n tth v
+n tth y
+n v
+n x
+n y
+ng g
+ng g b
+ng g c
+ng g l
+ng g n
+ng g p
+ng g r
+ng g rr
+ng g s
+ng g t
+ng g tt
+ng g v
+ng g y
+ng gh
+ng gh c
+ng gh n
+ng gh r
+ng gh rr
+ng gh y
+ng k
+ng k r
+ng k sh
+ng kh y
+ng m
+p c
+p d
+p ddh
+p j
+p jh
+p k
+p l
+p n
+p p
+p r
+p rr
+p s
+p sh
+p t
+p th
+p tt
+p v
+p y
+ph h
+ph k
+ph l
+ph n
+ph r
+ph rr
+ph s
+q b
+q c
+q d
+q f
+q l
+q l c
+q m
+q n
+q p
+q q
+q r
+q s
+q t
+q v
+r Gh
+r b
+r bh
+r bh r
+r bh y
+r c
+r c n
+r ch
+r d
+r d g
+r d n
+r d r
+r d v
+r d y
+r dd
+r ddh y
+r dh
+r dh v
+r f
+r g
+r gh
+r gh r
+r gh y
+r h
+r h n
+r h y
+r j
+r jh
+r k
+r k y
+r kh
+r kh p
+r kh t
+r l
+r m
+r m c
+r m p
+r m y
+r n
+r n k
+r n m
+r n y
+r p
+r p n
+r ph
+r q
+r r
+r r m
+r r tt
+r rr
+r s
+r sh
+r sh n
+r sh tt
+r sh v
+r sh y
+r t
+r t s
+r t t
+r t y
+r th
+r th k
+r th y
+r tt
+r tth
+r v
+r v j
+r v r
+r v y
+r x
+r x v
+r y
+r z
+r z b
+rr b
+rr bh
+rr c
+rr ch
+rr d
+rr dh
+rr g
+rr gh
+rr h
+rr jh
+rr k
+rr kh
+rr l
+rr m
+rr n
+rr p
+rr ph
+rr q
+rr rr
+rr s
+rr sh
+rr t
+rr v
+rrh bh
+rrh k
+rrh n
+rrh p
+rrh r
+rrh s
+rrh t
+rrh v
+s b
+s c
+s d
+s f
+s g
+s j
+s k
+s k y
+s kh
+s l
+s m
+s m r
+s n
+s p
+s p r
+s ph
+s q
+s r
+s rr
+s s
+s t
+s t j
+s t r
+s t y
+s th
+s th y
+s tt
+s tt r
+s v
+s x
+s y
+sh Gh
+sh c
+sh ch
+sh f
+sh g
+sh h
+sh k
+sh k r
+sh l
+sh m
+sh n
+sh p
+sh p r
+sh ph
+sh r
+sh sh
+sh t
+sh tt
+sh tt p
+sh tt r
+sh tth
+sh tth y
+sh v
+sh x
+sh y
+t b
+t c
+t h
+t k
+t k r
+t kh
+t l
+t m
+t m y
+t n
+t p
+t p r
+t ph
+t q
+t r
+t r y
+t rr
+t s
+t s y
+t t
+t t r
+t t v
+t th
+t th r
+t v
+t y
+th k
+th l
+th m
+th n
+th p
+th r
+th rr
+th v
+th y
+tt b
+tt bh
+tt c
+tt g
+tt h
+tt k
+tt kh
+tt l
+tt m
+tt n
+tt p
+tt ph
+tt r
+tt rr
+tt s
+tt t
+tt tt
+tt tth
+tt v
+tt x
+tt y
+tth b
+tth g
+tth h
+tth k
+tth kh
+tth l
+tth n
+tth r
+tth rr
+tth sh
+tth v
+tth y
+v bh
+v c
+v d
+v g
+v h
+v k
+v l
+v n
+v p
+v r
+v rr
+v rrh
+v t
+v tt
+v tth
+v v
+v y
+x b
+x c
+x d
+x l
+x m
+x n
+x r
+x s
+x t
+x v
+x z
+y b
+y c
+y d
+y g
+y j
+y k
+y l
+y m
+y n
+y ph
+y q
+y r
+y r n
+y sh
+y t
+y th
+y tt
+y tth
+y y
+y z
+z b
+z d
+z g
+z h
+z k
+z l
+z m
+z n
+z r
+z z

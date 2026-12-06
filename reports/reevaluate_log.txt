@@ -1,0 +1,136 @@
+train 21360 / dev 2670 / test 2669
+prefixes kept: ['अति', 'अधि', 'अनु', 'अप', 'अभि', 'अव', 'आ', 'उत्', 'उद्', 'उप', 'निर्', 'निष्', 'परा', 'परि', 'प्र', 'प्रति', 'वि', 'सम्', 'सं', 'सु', 'सह', 'अन', 'स्व']
+suffixes kept: []
+attested clusters: 767
+training bilstm_plain (retrained) seed 2026
+    epoch  1 loss 0.3107 dev_exact 0.9307
+    epoch  2 loss 0.1509 dev_exact 0.9457
+    epoch  3 loss 0.1265 dev_exact 0.9502
+    epoch  4 loss 0.1136 dev_exact 0.9468
+    epoch  5 loss 0.1054 dev_exact 0.9539
+    epoch  6 loss 0.0981 dev_exact 0.9588
+    epoch  7 loss 0.0906 dev_exact 0.9592
+    epoch  8 loss 0.0845 dev_exact 0.9558
+    epoch  9 loss 0.0812 dev_exact 0.9539
+    epoch 10 loss 0.0673 dev_exact 0.9581
+    epoch 11 loss 0.0622 dev_exact 0.9562
+training bilstm_plain (retrained) seed 2027
+    epoch  1 loss 0.3538 dev_exact 0.9094
+    epoch  2 loss 0.1679 dev_exact 0.9472
+    epoch  3 loss 0.1327 dev_exact 0.9509
+    epoch  4 loss 0.1174 dev_exact 0.9524
+    epoch  5 loss 0.1077 dev_exact 0.9543
+    epoch  6 loss 0.0999 dev_exact 0.9513
+    epoch  7 loss 0.0939 dev_exact 0.9509
+    epoch  8 loss 0.0826 dev_exact 0.9573
+    epoch  9 loss 0.0750 dev_exact 0.9517
+    epoch 10 loss 0.0738 dev_exact 0.9554
+    epoch 11 loss 0.0666 dev_exact 0.9577
+    epoch 12 loss 0.0607 dev_exact 0.9581
+    epoch 13 loss 0.0580 dev_exact 0.9577
+    epoch 14 loss 0.0576 dev_exact 0.9558
+    epoch 15 loss 0.0521 dev_exact 0.9588
+    epoch 16 loss 0.0518 dev_exact 0.9569
+    epoch 17 loss 0.0497 dev_exact 0.9562
+    epoch 18 loss 0.0482 dev_exact 0.9566
+    epoch 19 loss 0.0449 dev_exact 0.9566
+training bilstm_plain (retrained) seed 2028
+    epoch  1 loss 0.3093 dev_exact 0.9255
+    epoch  2 loss 0.1526 dev_exact 0.9502
+    epoch  3 loss 0.1282 dev_exact 0.9509
+    epoch  4 loss 0.1140 dev_exact 0.9566
+    epoch  5 loss 0.1068 dev_exact 0.9517
+    epoch  6 loss 0.0998 dev_exact 0.9521
+    epoch  7 loss 0.0858 dev_exact 0.9558
+    epoch  8 loss 0.0794 dev_exact 0.9547
+training bilstm_new_rule_feature seed 2026
+    epoch  1 loss 0.2583 dev_exact 0.9202
+    epoch  2 loss 0.1568 dev_exact 0.9423
+    epoch  3 loss 0.1291 dev_exact 0.9472
+    epoch  4 loss 0.1129 dev_exact 0.9375
+    epoch  5 loss 0.1030 dev_exact 0.9524
+    epoch  6 loss 0.0935 dev_exact 0.9498
+    epoch  7 loss 0.0887 dev_exact 0.9506
+    epoch  8 loss 0.0738 dev_exact 0.9543
+    epoch  9 loss 0.0662 dev_exact 0.9509
+    epoch 10 loss 0.0633 dev_exact 0.9554
+    epoch 11 loss 0.0594 dev_exact 0.9573
+    epoch 12 loss 0.0548 dev_exact 0.9509
+    epoch 13 loss 0.0515 dev_exact 0.9554
+    epoch 14 loss 0.0461 dev_exact 0.9566
+    epoch 15 loss 0.0427 dev_exact 0.9539
+training bilstm_new_rule_feature seed 2027
+    epoch  1 loss 0.2612 dev_exact 0.9277
+    epoch  2 loss 0.1592 dev_exact 0.9431
+    epoch  3 loss 0.1331 dev_exact 0.9479
+    epoch  4 loss 0.1193 dev_exact 0.9502
+    epoch  5 loss 0.1065 dev_exact 0.9464
+    epoch  6 loss 0.0992 dev_exact 0.9491
+    epoch  7 loss 0.0848 dev_exact 0.9536
+    epoch  8 loss 0.0784 dev_exact 0.9536
+    epoch  9 loss 0.0755 dev_exact 0.9532
+    epoch 10 loss 0.0651 dev_exact 0.9573
+    epoch 11 loss 0.0628 dev_exact 0.9558
+    epoch 12 loss 0.0589 dev_exact 0.9562
+    epoch 13 loss 0.0560 dev_exact 0.9543
+    epoch 14 loss 0.0534 dev_exact 0.9551
+training bilstm_new_rule_feature seed 2028
+    epoch  1 loss 0.2670 dev_exact 0.9217
+    epoch  2 loss 0.1518 dev_exact 0.9431
+    epoch  3 loss 0.1240 dev_exact 0.9461
+    epoch  4 loss 0.1145 dev_exact 0.9502
+    epoch  5 loss 0.1045 dev_exact 0.9502
+    epoch  6 loss 0.0983 dev_exact 0.9483
+    epoch  7 loss 0.0831 dev_exact 0.9498
+    epoch  8 loss 0.0771 dev_exact 0.9513
+    epoch  9 loss 0.0733 dev_exact 0.9558
+    epoch 10 loss 0.0702 dev_exact 0.9539
+    epoch 11 loss 0.0640 dev_exact 0.9554
+    epoch 12 loss 0.0575 dev_exact 0.9569
+    epoch 13 loss 0.0528 dev_exact 0.9558
+    epoch 14 loss 0.0501 dev_exact 0.9547
+    epoch 15 loss 0.0460 dev_exact 0.9547
+    epoch 16 loss 0.0443 dev_exact 0.9551
+
+system                                         exact   [95% CI]        slot    delP    delR    delF1   3cls
+majority_keep                                  0.2450 [0.229,0.262]  0.5164  0.0000  0.0000  0.0000  0.4573
+ohala_style (old)                              0.8580 [0.845,0.871]  0.8978  0.8541  0.9511  0.9000  0.8884
+ohala_1983 core: VC(C)_CV, R-to-L              0.8445 [0.830,0.859]  0.8884  0.8327  0.9624  0.8929  0.8857
+  + phonotactic filter                         0.8621 [0.849,0.875]  0.9011  0.8561  0.9561  0.9033  0.8908
+  + final-schwa exceptions                     0.8891 [0.877,0.901]  0.9201  0.8917  0.9502  0.9200  0.8881
+ohala_1983 (new): + prefix morphology          0.8921 [0.880,0.904]  0.9234  0.9029  0.9430  0.9225  0.8894
+ablation: literal VC_CV (single C)             0.8895 [0.877,0.901]  0.9218  0.9065  0.9348  0.9204  0.8870
+ablation: phonotactics = printed list only     0.8752 [0.862,0.888]  0.9113  0.8774  0.9493  0.9119  0.8851
+oracle: dictionary morpheme marks              0.9045 [0.893,0.916]  0.9308  0.9089  0.9525  0.9302  0.8975
+logistic                                       0.9194 [0.909,0.930]  0.9501  0.9484  0.9484  0.9484  0.9028
+bilstm_ensemble (reported; old-rule feature)   0.9550 [0.948,0.963]  0.9713  0.9651  0.9760  0.9705  0.9643
+bilstm_plain (retrained)                       0.9580 [0.951,0.966]  0.9726  0.9689  0.9746  0.9718  0.9654
+bilstm_new_rule_feature                        0.9543 [0.946,0.962]  0.9711  0.9697  0.9706  0.9701  0.9639
+bilstm_vs_ohala_1983                     diff +0.0629 CI [+0.0521,+0.0746] p1=0.0000 p2=0.0000
+bilstm_vs_logistic                       diff +0.0356 CI [+0.0266,+0.0450] p1=0.0000 p2=0.0000
+bilstm_vs_ohala_style                    diff +0.0970 CI [+0.0847,+0.1098] p1=0.0000 p2=0.0000
+logistic_vs_ohala_1983                   diff +0.0274 CI [+0.0154,+0.0393] p1=0.0000 p2=0.0000
+ohala_1983_vs_ohala_style                diff +0.0341 CI [+0.0240,+0.0446] p1=0.0000 p2=0.0000
+alt_bilstm_vs_ohala_1983                 diff +0.0659 CI [+0.0547,+0.0772] p1=0.0000 p2=0.0000
+alt_bilstm_vs_logistic                   diff +0.0386 CI [+0.0296,+0.0480] p1=0.0000 p2=0.0000
+new_rule_feature_vs_reported_bilstm      diff -0.0007 CI [-0.0060,+0.0045] p1=0.6443 p2=0.8300
+{
+ "bilstm_plain (retrained)": {
+  "single_seed_test_word_exact": [
+   0.9531659797677032,
+   0.9572873735481454,
+   0.9512926189584114
+  ],
+  "dev_word_exact": 0.9610486891385768
+ },
+ "bilstm_new_rule_feature": {
+  "single_seed_test_word_exact": [
+   0.9456725365305357,
+   0.9509179467965531,
+   0.9554140127388535
+  ],
+  "dev_word_exact": 0.9588014981273408
+ },
+ "dev_selected_variant": "bilstm_plain (retrained)"
+}
+saved reports/results_ohala.json

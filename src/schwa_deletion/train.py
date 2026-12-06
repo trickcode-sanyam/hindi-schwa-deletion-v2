@@ -21,7 +21,7 @@ from .alignment import LABELS
 from .data import DELETE, Word, load_words, split
 from .logistic import LogisticTagger
 from .model import SchwaTagger, Vocab, token_symbol
-from .rules import ohala_tokens, v1_slot_rule
+from .rules import ohala_style, v1_slot_rule
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -29,7 +29,12 @@ ROOT = Path(__file__).resolve().parents[2]
 # --------------------------------------------------------------------------- #
 # Tensors
 # --------------------------------------------------------------------------- #
-def encode_batch(words: list[Word], vocab: Vocab, with_labels: bool = True):
+def style_rule_feature(w: Word) -> list[int]:
+    """The rule feature the saved BiLSTM was trained with (old Ohala-style rule)."""
+    return ohala_style(w.tokens)
+
+
+def encode_batch(words: list[Word], vocab: Vocab, with_labels: bool = True, rule_fn=style_rule_feature):
     max_len = max(len(w.tokens) for w in words)
     B = len(words)
     ids = torch.zeros(B, max_len, dtype=torch.long)
@@ -43,7 +48,7 @@ def encode_batch(words: list[Word], vocab: Vocab, with_labels: bool = True):
         pos[b, :n] = 1
         pos[b, 0], pos[b, n - 1] = 0, 2
         positions = w.schwa_positions
-        for p, r in zip(positions, ohala_tokens(w.tokens)):
+        for p, r in zip(positions, rule_fn(w)):
             rule[b, p] = 1 + r
         if with_labels:
             for p, y in zip(positions, w.labels):
@@ -51,7 +56,8 @@ def encode_batch(words: list[Word], vocab: Vocab, with_labels: bool = True):
     return ids, rule, pos, lengths, labels
 
 
-def predict_probs(models: list[SchwaTagger], words: list[Word], vocab: Vocab, bs: int = 512):
+def predict_probs(models: list[SchwaTagger], words: list[Word], vocab: Vocab, bs: int = 512,
+                  rule_fn=style_rule_feature):
     """Average softmax over an ensemble; returns per-word arrays (n_schwa, 3)."""
     out: list[np.ndarray] = []
     for m in models:
@@ -59,7 +65,7 @@ def predict_probs(models: list[SchwaTagger], words: list[Word], vocab: Vocab, bs
     with torch.no_grad():
         for s in range(0, len(words), bs):
             chunk = words[s:s + bs]
-            ids, rule, pos, lengths, _ = encode_batch(chunk, vocab, with_labels=False)
+            ids, rule, pos, lengths, _ = encode_batch(chunk, vocab, with_labels=False, rule_fn=rule_fn)
             probs = sum(torch.softmax(m(ids, rule, pos, lengths), -1) for m in models) / len(models)
             for b, w in enumerate(chunk):
                 out.append(probs[b, w.schwa_positions].numpy())
@@ -73,7 +79,8 @@ def to_binary(probs: np.ndarray) -> tuple[int, ...]:
 # --------------------------------------------------------------------------- #
 # Training
 # --------------------------------------------------------------------------- #
-def train_bilstm(train, dev, vocab, seed, use_rule, epochs, patience=4, log=print):
+def train_bilstm(train, dev, vocab, seed, use_rule, epochs, patience=4, log=print,
+                 rule_fn=style_rule_feature):
     torch.manual_seed(seed)
     random.seed(seed)
     model = SchwaTagger(len(vocab), use_rule=use_rule)
@@ -83,7 +90,7 @@ def train_bilstm(train, dev, vocab, seed, use_rule, epochs, patience=4, log=prin
     # Pre-encode once; sort-ish batches by length for speed.
     order = sorted(range(len(train)), key=lambda i: len(train[i].tokens))
     batches = [order[i:i + 128] for i in range(0, len(order), 128)]
-    encoded = [encode_batch([train[i] for i in b], vocab) for b in batches]
+    encoded = [encode_batch([train[i] for i in b], vocab, rule_fn=rule_fn) for b in batches]
     best, best_state, bad, history = -1.0, None, 0, []
     for epoch in range(1, epochs + 1):
         model.train()
@@ -98,7 +105,7 @@ def train_bilstm(train, dev, vocab, seed, use_rule, epochs, patience=4, log=prin
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             total += loss.item()
-        dev_probs = predict_probs([model], dev, vocab)
+        dev_probs = predict_probs([model], dev, vocab, rule_fn=rule_fn)
         dev_exact = float(np.mean([to_binary(p) == w.binary for p, w in zip(dev_probs, dev)]))
         sched.step(dev_exact)
         history.append({"epoch": epoch, "train_loss": total / len(encoded), "dev_word_exact": dev_exact})
@@ -240,7 +247,7 @@ def run_split(words, split_by, args, log) -> tuple[dict, dict]:
 
     preds["majority_keep"] = [tuple(0 for _ in w.binary) for w in test]
     preds["ohala_v1_slot_rule"] = [tuple(v1_slot_rule(w.spelling, len(w.labels)) or [0] * len(w.labels)) for w in test]
-    preds["ohala_v2_rule"] = [tuple(ohala_tokens(w.tokens)) for w in test]
+    preds["ohala_v2_rule"] = [tuple(ohala_style(w.tokens)) for w in test]
 
     t = time.time()
     logistic = LogisticTagger(seed=args.seed).fit(train)

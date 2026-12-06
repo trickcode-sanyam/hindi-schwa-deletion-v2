@@ -7,13 +7,17 @@ whether its neighbour "had a vowel", so it could not see consonant clusters or
 word-initial independent vowels (अ, इ ...), which is exactly the environment
 Ohala's rule is stated in.
 
-``ohala_tokens`` implements Ohala (1983)'s condition directly on the phone
-sequence:  delete ə in   V C _ C V   (scanning right to left, so earlier
-deletions feed later decisions), plus deletion of a word-final ə.
-Hyphens in the spelling are treated as word boundaries (compound-aware), so
-each compound member gets its own final-schwa deletion.
+``ohala_style`` (formerly ``ohala_tokens``; the old name is kept as an alias
+because the saved BiLSTM was trained with it as an input feature) applies a
+*simplified* version of Ohala (1983)'s condition on the phone sequence:
+delete ə in  V C _ C V  with exactly one consonant on each side (scanning
+right to left, so earlier deletions feed later decisions), plus deletion of
+every word-final ə. Hyphens in the spelling are word boundaries. It has no
+morpheme-boundary condition, no phonotactic condition and no exceptions for
+word-final schwa after clusters.
 
-The original v1 slot-based rule is kept in ``rule.py`` for comparison.
+The faithful version, with Ohala's conditions and citations, is
+``ohala.ohala_1983``. The original v1 slot-based rule is kept in ``rule.py``.
 """
 
 from __future__ import annotations
@@ -27,7 +31,7 @@ def _is_vowel(token: Token, deleted: set[int], index: int) -> bool:
     return token.symbol in VOWEL_SYMBOLS and index not in deleted
 
 
-def ohala_tokens(tokens: tuple[Token, ...] | list[Token]) -> list[int]:
+def ohala_style(tokens: tuple[Token, ...] | list[Token]) -> list[int]:
     """Return 1 (DELETE) / 0 (KEEP) for each schwa token, in order."""
     deleted: set[int] = set()
     # Split on hyphens: each compound member is its own phonological word.
@@ -66,6 +70,9 @@ def ohala_tokens(tokens: tuple[Token, ...] | list[Token]) -> list[int]:
             if left_ok and right_ok:
                 deleted.add(i)
     return [int(i in deleted) for i, tok in enumerate(tokens) if tok.schwa]
+
+
+ohala_tokens = ohala_style   # backward-compatible name (BiLSTM rule feature)
 
 
 def v1_slot_rule(word: str, n_schwas: int) -> list[int] | None:

@@ -96,6 +96,12 @@ class Alignment:
     labels: tuple[str, ...]
     contexts: tuple[str, ...]
     repair_cost: int          # 0 = exact (v1 would also accept), >0 = repaired
+    # Token indices (into ``orthographic_tokens(word)``, spelling hyphens
+    # included) that the *pronunciation* field marks with a preceding "-".
+    # McGregor uses these marks for morpheme boundaries (आलोक "aa - l o k").
+    # They come from the same field as the gold labels, so they are only used
+    # for the clearly labelled "oracle morphology" rule variant.
+    pron_boundaries: tuple[int, ...] = ()
 
 
 class AlignmentError(ValueError):
@@ -179,8 +185,17 @@ def align_pronunciation(word: str, pronunciation: str) -> Alignment:
     (1), skip a documented-skippable token (1). Extra pronunciation tokens are
     never allowed, so a word cannot "explain away" material.
     """
-    expected = [t for t in orthographic_tokens(word) if t.symbol != "-"]
-    observed = [t for t in pronunciation.replace(". ", "").split() if t != "-"]
+    full = orthographic_tokens(word)
+    full_index = [k for k, t in enumerate(full) if t.symbol != "-"]
+    expected = [full[k] for k in full_index]
+    raw = pronunciation.replace(". ", "").split()
+    observed: list[str] = []
+    hyphen_before: set[int] = set()   # observed indices preceded by "-"
+    for t in raw:
+        if t == "-":
+            hyphen_before.add(len(observed))
+        else:
+            observed.append(t)
     n, m = len(expected), len(observed)
     INF = float("inf")
     eps = 1e-3  # prefer KEEP over DELETE when both explain the data equally
@@ -221,11 +236,18 @@ def align_pronunciation(word: str, pronunciation: str) -> Alignment:
         )
     labels: list[str] = []
     contexts: list[str] = []
+    boundaries: set[int] = set()
     i, j = n, m
     while (i, j) != (0, 0):
         pi, pj, op = back[i][j]
         if op in LABELS:
             labels.append(op)
             contexts.append(expected[pi].context)
+        if pj != j and pj in hyphen_before and pj > 0:   # this op consumed observed[pj]
+            k = full_index[pi]
+            if k > 0 and full[k - 1].symbol != "-":        # spelling hyphens are already boundaries
+                boundaries.add(k)
         i, j = pi, pj
-    return Alignment(tuple(reversed(labels)), tuple(reversed(contexts)), int(total))
+    return Alignment(
+        tuple(reversed(labels)), tuple(reversed(contexts)), int(total), tuple(sorted(boundaries))
+    )
