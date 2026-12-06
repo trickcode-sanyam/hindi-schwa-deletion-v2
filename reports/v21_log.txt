@@ -1,0 +1,71 @@
+loaded 26699 words
+v2.0-split: train 21360 / dev 2670 / test 2669
+fold0: train 19008 / dev 2351 / test 5340
+fold1: train 19008 / dev 2351 / test 5340
+fold2: train 19008 / dev 2351 / test 5340
+fold3: train 19005 / dev 2354 / test 5340
+fold4: train 19008 / dev 2352 / test 5339
+[v2.0-split] plain seed 2026: 11 epochs, 82s
+[v2.0-split] plain seed 2027: 19 epochs, 138s
+[v2.0-split] plain seed 2028: 8 epochs, 50s
+[v2.0-split] rule_feature seed 2026: 17 epochs, 105s
+[v2.0-split] rule_feature seed 2027: 14 epochs, 85s
+[v2.0-split] rule_feature seed 2028: 13 epochs, 79s
+[v2.0-split] done in 547s; v2.1 test exact 0.9573
+[fold0] plain seed 2026: 13 epochs, 86s
+[fold0] plain seed 2027: 15 epochs, 101s
+[fold0] plain seed 2028: 13 epochs, 75s
+[fold0] rule_feature seed 2026: 16 epochs, 89s
+[fold0] rule_feature seed 2027: 20 epochs, 109s
+[fold0] rule_feature seed 2028: 13 epochs, 71s
+[fold0] done in 538s; v2.1 test exact 0.9650
+[fold1] plain seed 2026: 13 epochs, 87s
+[fold1] plain seed 2027: 9 epochs, 61s
+[fold1] plain seed 2028: 13 epochs, 81s
+[fold1] rule_feature seed 2026: 12 epochs, 67s
+[fold1] rule_feature seed 2027: 20 epochs, 111s
+[fold1] rule_feature seed 2028: 9 epochs, 48s
+[fold1] done in 464s; v2.1 test exact 0.9560
+[fold2] plain seed 2026: 9 epochs, 48s
+[fold2] plain seed 2027: 9 epochs, 49s
+[fold2] plain seed 2028: 8 epochs, 44s
+[fold2] rule_feature seed 2026: 11 epochs, 61s
+[fold2] rule_feature seed 2027: 10 epochs, 55s
+[fold2] rule_feature seed 2028: 16 epochs, 88s
+[fold2] done in 356s; v2.1 test exact 0.9571
+[fold3] plain seed 2026: 9 epochs, 49s
+[fold3] plain seed 2027: 15 epochs, 82s
+[fold3] plain seed 2028: 17 epochs, 93s
+[fold3] rule_feature seed 2026: 11 epochs, 58s
+[fold3] rule_feature seed 2027: 11 epochs, 48s
+[fold3] rule_feature seed 2028: 14 epochs, 56s
+[fold3] done in 395s; v2.1 test exact 0.9541
+[fold4] plain seed 2026: 10 epochs, 54s
+[fold4] plain seed 2027: 14 epochs, 76s
+[fold4] plain seed 2028: 12 epochs, 64s
+[fold4] rule_feature seed 2026: 14 epochs, 76s
+[fold4] rule_feature seed 2027: 14 epochs, 60s
+[fold4] rule_feature seed 2028: 9 epochs, 39s
+[fold4] done in 378s; v2.1 test exact 0.9502
+all runs done in 935s
+
+system                      CV pooled            95% CI   fold mean±std  v2.0 split
+ohala_1983                     0.8919   [0.8881, 0.8957]   0.8919±0.0024   0.8921
+logistic                       0.9160   [0.9125, 0.9193]   0.9160±0.0061   0.9194
+ens/rule_feature               0.9562   [0.9537, 0.9587]   0.9562±0.0046   0.9543
+ens/plain                      0.9546   [0.9521, 0.9572]   0.9546±0.0045   0.9580
+ens/all6                       0.9563   [0.9539, 0.9588]   0.9563±0.0048   0.9573
+ens/all6+T                     0.9564   [0.9540, 0.9589]   0.9564±0.0048   0.9573
+ens/all6+T+constrained         0.9528   [0.9502, 0.9553]   0.9528±0.0050   0.9513
+v2.1                           0.9565   [0.9541, 0.9589]   0.9565±0.0049   0.9573
+
+paired bootstrap on pooled CV words (A - B):
+  v2.1_vs_v2.0config(ens/rule_feature)     +0.0003  [-0.0008, +0.0013]  p2=0.6604
+  v2.1_vs_logistic                         +0.0405  [+0.0374, +0.0436]  p2=0.0000
+  v2.1_vs_ohala_1983                       +0.0645  [+0.0610, +0.0681]  p2=0.0000
+  all6_vs_rule_feature3                    +0.0001  [-0.0009, +0.0012]  p2=0.8542
+  all6_vs_plain3                           +0.0017  [+0.0007, +0.0027]  p2=0.0016
+  temperature_effect                       +0.0001  [-0.0000, +0.0003]  p2=0.2366
+  constrained_vs_free                      -0.0037  [-0.0048, -0.0025]  p2=0.0000
+
+saved /Users/sanyambhatia/code/ml-prep/Compu Lingu/schwa-deletion-2.0/reports/results_v21.json and /Users/sanyambhatia/code/ml-prep/Compu Lingu/schwa-deletion-2.0/models/bilstm_v21.pt

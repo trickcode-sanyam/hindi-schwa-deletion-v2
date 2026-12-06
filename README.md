@@ -65,6 +65,76 @@ only 28 words the rule got right. Two patterns stand out:
 Remaining model errors are mostly loanwords (ताज़गी, मुलाज़मी) and lexical
 exceptions (महकमा, सूत्र).
 
+## v2.1: stricter evaluation, and what did (not) help
+
+v2.1 implements items 1, 2, 3, 5 and 6 of the roadmap
+([`../schwa-deletion-roadmap.md`](../schwa-deletion-roadmap.md)). Code:
+`src/schwa_deletion/v21.py` (experiment) and `src/schwa_deletion/decoding.py`
+(decision rule, constrained decoding, calibration). Every number below is from
+`reports/results_v21.json` (log: `reports/v21_log.txt`). Every v2.1 choice was
+made on each fold's dev set, never on its test fold.
+
+**5-fold cross-validation over word families** (each of the 26,699 words is
+tested exactly once, by models that never saw its family; ~19K train words per
+fold, so slightly less training data than the single split):
+
+| System | Pooled word exact | 95% CI | Fold mean ± std |
+|---|---:|---:|---:|
+| Ohala (1983) rule, approx. morphology | 89.2% | 88.8 – 89.6 | 89.2 ± 0.2 |
+| Logistic regression (v1 model) | 91.6% | 91.3 – 91.9 | 91.6 ± 0.6 |
+| BiLSTM, 3 × plain | 95.5% | 95.2 – 95.7 | 95.5 ± 0.5 |
+| BiLSTM, 3 × rule feature (= the v2.0 configuration) | 95.6% | 95.4 – 95.9 | 95.6 ± 0.5 |
+| BiLSTM, all 6 | 95.6% | 95.4 – 95.9 | 95.6 ± 0.5 |
+| all 6 + temperature | 95.6% | 95.4 – 95.9 | 95.6 ± 0.5 |
+| all 6 + temperature + phonotactic constraint | 95.3% | 95.0 – 95.5 | 95.3 ± 0.5 |
+| **v2.1** (dev-selected: all 6 + temperature, no constraint, fallback rarely) | **95.65%** | **95.4 – 95.9** | **95.65 ± 0.49** |
+
+Paired bootstrap on the 26,699 pooled words (10,000 resamples):
+
+* v2.1 − v2.0 configuration: **+0.03 pts [−0.08, +0.13], p = 0.66: no detectable gain.**
+* v2.1 − logistic: +4.0 [3.7, 4.4]; v2.1 − Ohala (1983): +6.5 [6.1, 6.8]; both p < 0.0001.
+* 6-model vs 3 × plain: +0.17 [0.07, 0.27]; vs 3 × rule feature: +0.01 (n.s.).
+* Constrained vs free decoding: **−0.37 [−0.48, −0.25]**, and dev rejected it in all 5 folds.
+
+On the original v2.0 test split, v2.1 scores 95.7% [95.0, 96.5] (v2.0 reported 95.5%).
+The CV number is the one to quote: it rests on 10× more test words.
+
+**What each item showed**
+
+1. **Cross-validation (#1)** is the main contribution. The headline is now
+   95.65% ± 0.49 across folds, with a pooled CI of ±0.25 pts instead of ±0.75.
+   Fold-to-fold spread (95.0–96.5%) is as large as most model tweaks. A single
+   split cannot rank them.
+2. **6-model ensemble (#2)**: no gain over the v2.0 three. Seeds of one variant
+   already agree, and the two variants make nearly the same errors.
+3. **Phonotactic constraint (#3): a negative result.** When the model outputs a
+   consonant cluster not attested in training, it is usually *right*. On the
+   v2.0 test split the constraint changed 26 words: it broke 20, fixed 4. The
+   blocked clusters are rare but real, mostly across compound seams (पत-झड़,
+   नक-घिसनी, मुल-हठी) and in Perso-Arabic words (फ़ख़्र). The BiLSTM has already
+   learned Hindi phonotactics; a hard list only adds false alarms. Kept in the
+   code (dev would select it if it ever helped); off in the shipped model.
+4. **Calibration (#5)**: the ensemble is already well calibrated. Slot ECE is
+   0.3–0.9% before scaling; fitted temperatures are 1.0–1.25 and lower ECE
+   slightly in 3 of 6 runs, with no accuracy change. **Rule fallback does not pay:**
+   even on the 5% least confident words the model beats the rule (≈ 58% vs
+   ≈ 50%), so dev picks no fallback, or 1% at most. Confidence is far more useful for
+   **abstention / human review** (v2.0 split):
+
+   | Coverage (most confident words) | 100% | 95% | 90% | 80% |
+   |---|---:|---:|---:|---:|
+   | Word exact | 95.7% | 97.7% | 98.5% | 99.3% |
+
+5. **One decision rule (#6)**: binary labels are now derived from the 3-class
+   argmax. That changes almost nothing: the v2.0 ensemble scores 95.4% under argmax vs
+   95.5% under its old P(DELETE) ≥ 0.5 threshold. But every table now agrees with the
+   predicted pronunciation.
+
+**Bottom line:** v2.1 is a measurement release. The BiLSTM is saturated with
+respect to ensembling, decoding and calibration; further gains have to come
+from **new information** (spelling features, morphology, etymology, label
+quality). That is the v2.2 / v3.0 plan in the roadmap.
+
 ## What changed from v1 (and why)
 
 | Area | v1 | v2 |
@@ -132,6 +202,14 @@ PYTHONPATH=src .venv/bin/python -m schwa_deletion.predict कमरा समझ
   1  य      WEAK     0.00    0.99    0.01    DELETE  <- disagrees
 ```
 
+Run the v2.1 experiment (5-fold CV + the v2.0 split, 36 BiLSTMs; about 16 min on a
+10-core laptop with 3 parallel jobs). It writes `reports/results_v21.json` and
+`models/bilstm_v21.pt`, which `predict` then uses by default:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m schwa_deletion.v21 --jobs 3 --threads 3
+```
+
 Run the tests:
 
 ```bash
@@ -151,8 +229,10 @@ src/schwa_deletion/
   logistic.py    v1's logistic tagger, re-run as a baseline
   model.py       PyTorch BiLSTM tagger
   train.py       experiment runner: all systems, CIs, significance, error analysis
-  predict.py     CLI for the trained ensemble
-reports/results.json, reports/train_log.txt
+  predict.py     CLI: v2.1 model by default (calibrated, confidence, rule fallback); --model for v2.0
+  decoding.py    v2.1: single decision rule, phonotactically constrained decoding, calibration
+  v21.py         v2.1 experiment: 5-fold family CV, 6-model ensemble, dev-selected choices
+reports/results.json, reports/train_log.txt (v2.0); reports/results_v21.json, reports/v21_log.txt (v2.1)
 ```
 
 ## Limitations and next steps (v3)
